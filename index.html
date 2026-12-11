@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>洛丽塔衣橱 · Lolita Wardrobe</title>
+    <style>
+        :root {
+            --primary-pink: #ffb6c1;
+            --deep-pink: #ff69b4;
+            --cream: #fff5f7;
+            --lace: #ffe4e9;
+            --wine: #8b2252;
+            --pink-700: #be185d;
+            --pink-400: #f9a8c4;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html, body { margin: 0; padding: 0; }
+
+        html, body { touch-action: manipulation; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', 'ZCOOL XiaoWei', 'Ma Shan Zheng', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 50%, #ffd6e0 100%);
+            min-height: 100vh;
+            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+            -webkit-text-size-adjust: 100%;
+            color: #374151;
+        }
+
+        img { max-width: 100%; }
+
+        .hidden { display: none !important; }
+
+        .title-font { font-family: 'Ma Shan Zheng', 'PingFang SC', cursive; }
+
+        .card-shadow {
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15),
+                        0 4px 10px rgba(139, 34, 82, 0.1);
+        }
+
+        .app-header {
+            position: sticky; top: 0; z-index: 40;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 2px solid #ffd6e0;
+        }
+
+        .header-inner {
+            position: relative;
+            max-width: 56rem; margin: 0 auto;
+            padding: 12px 16px 0;
+        }
+
+        .title-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .app-title { font-size: 24px; color: var(--pink-700); margin: 0; }
+        .subtitle { text-align: center; color: var(--pink-400); font-size: 12px; margin: 2px 0 0; }
+
+        .app-nav {
+            max-width: 56rem; margin: 4px auto 0; padding: 0 16px;
+            display: flex; justify-content: space-around;
+            border-top: 1px solid var(--lace);
+        }
+
+        .tab-btn {
+            flex: 1; padding: 12px 4px; font-size: 14px;
+            display: flex; flex-direction: column; align-items: center; gap: 4px;
+            background: none; border: none; color: #666; cursor: pointer;
+            position: relative; font-family: inherit;
+        }
+        .tab-btn .icon { font-size: 20px; }
+        .tab-btn.active { color: var(--wine); font-weight: 700; }
+        .tab-btn.active::after {
+            content: ''; position: absolute; bottom: -4px; left: 50%;
+            transform: translateX(-50%); width: 60%; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--deep-pink), transparent);
+            border-radius: 2px;
+        }
+
+        .app-main { max-width: 56rem; margin: 0 auto; padding: 20px 12px 0; }
+        @media (min-width: 640px) { .app-main { padding-left: 16px; padding-right: 16px; } }
+
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
+        .section-title { font-size: 20px; color: var(--pink-700); margin: 0; }
+        @media (min-width: 640px) { .section-title { font-size: 24px; } }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+            color: #fff; border: none; border-radius: 30px;
+            padding: 8px 16px; font-size: 14px; font-weight: 500;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn-primary:active { transform: scale(0.96); }
+
+        .btn-ghost {
+            flex: 1; padding: 12px; border-radius: 30px;
+            border: 2px solid #ffd6e0; color: #ec4899; background: #fff;
+            cursor: pointer; font-family: inherit; font-size: 14px;
+        }
+        .btn-ghost:active { background: #fff5f7; }
+
+        .dress-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        @media (min-width: 640px) { .dress-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+        @media (min-width: 1024px) { .dress-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        .dress-card {
+            background: linear-gradient(145deg, #ffffff, #fff0f3);
+            border-radius: 16px; overflow: hidden; cursor: pointer;
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15), 0 4px 10px rgba(139, 34, 82, 0.1);
+            transition: transform 0.25s ease;
+        }
+        .dress-card:active { transform: scale(0.97); }
+        @media (hover: hover) {
+            .dress-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25); }
+        }
+
+        .dress-thumb { aspect-ratio: 3 / 4; background: var(--cream); overflow: hidden; }
+        .dress-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .dress-thumb .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+
+        .dress-body { padding: 12px; }
+        .dress-name { font-weight: 500; color: #9d174d; font-size: 14px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dress-tags { display: flex; align-items: center; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+
+        .tag {
+            background: linear-gradient(135deg, #ffe4e9, #ffd1dc);
+            color: var(--wine); border-radius: 20px;
+            padding: 4px 12px; font-size: 12px; white-space: nowrap; display: inline-block;
+        }
+        .chip {
+            background: linear-gradient(135deg, #ffe4e9, #ffd1dc);
+            color: var(--wine); border: none; border-radius: 20px;
+            padding: 4px 12px; font-size: 12px; white-space: nowrap;
+            cursor: pointer; font-family: inherit; transition: all 0.2s ease;
+        }
+        .chip.active { background: linear-gradient(135deg, #ff69b4, #ff1493); color: #fff; }
+
+        .empty-state {
+            background: repeating-linear-gradient(45deg, #fff5f7, #fff5f7 10px, #ffeef2 10px, #ffeef2 20px);
+            border-radius: 24px; padding: 40px 20px; text-align: center;
+        }
+        @media (min-width: 640px) { .empty-state { padding: 48px; } }
+        .empty-icon { font-size: 60px; margin-bottom: 16px; }
+        .empty-title { font-size: 20px; color: #db2777; margin: 0 0 8px; }
+        .empty-text { color: var(--pink-400); font-size: 14px; margin: 0 0 24px; }
+
+        .chat-box {
+            background: rgba(255, 255, 255, 0.6); border-radius: 24px;
+            padding: 12px; margin-bottom: 12px; height: 62vh; overflow-y: auto;
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15), 0 4px 10px rgba(139, 34, 82, 0.1);
+        }
+        @media (min-width: 640px) { .chat-box { padding: 16px; height: 24rem; } }
+
+        .chat-list { display: flex; flex-direction: column; gap: 16px; }
+        .chat-row { display: flex; gap: 12px; }
+        .chat-row.reverse { flex-direction: row-reverse; }
+
+        .avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, #f9a8d4, #ec4899);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 18px; flex-shrink: 0;
+        }
+        .avatar.user { background: linear-gradient(135deg, #d8b4fe, #a855f7); }
+
+        .bubble { padding: 12px 16px; max-width: 80%; }
+        .bubble.user {
+            background: linear-gradient(135deg, #ffb6c1, #ff91a4); color: #fff;
+            border-radius: 20px 20px 5px 20px;
+        }
+        .bubble.ai {
+            background: #fff; border: 1px solid var(--lace);
+            border-radius: 20px 20px 20px 5px;
+        }
+        .bubble p { margin: 0; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+        .bubble.user p { color: #fff; }
+        .bubble.ai p { color: #374151; }
+
+        .chat-input-row { display: flex; gap: 8px; }
+        .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; justify-content: center; }
+
+        .field { margin-bottom: 16px; }
+        .field > label { display: block; font-size: 14px; color: #db2777; margin-bottom: 4px; }
+        .field .label-hint { margin-bottom: 8px; }
+
+        .input {
+            width: 100%; min-height: 44px;
+            border: 2px solid var(--lace); border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 8px 16px; font-size: 14px; font-family: inherit;
+        }
+        .input:focus { border-color: var(--deep-pink); outline: none; box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2); }
+        textarea.input { resize: none; }
+
+        .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .upload-option {
+            border: 2px dashed var(--primary-pink); border-radius: 16px;
+            padding: 16px 10px; text-align: center; cursor: pointer;
+        }
+        .upload-option:active { background: #fff0f3; }
+        .upload-icon { font-size: 30px; margin-bottom: 4px; }
+        .upload-label { color: #ec4899; font-size: 12px; }
+
+        .preview-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .preview-list img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 2px solid #ffd6e0; }
+
+        .cat-bar {
+            display: flex; gap: 8px; overflow-x: auto;
+            padding-bottom: 12px; margin-bottom: 8px;
+            scrollbar-width: none;
+        }
+        .cat-bar::-webkit-scrollbar { display: none; }
+
+        .masonry { column-count: 2; column-gap: 12px; }
+        @media (min-width: 640px) { .masonry { column-count: 3; column-gap: 16px; } }
+        @media (min-width: 1024px) { .masonry { column-count: 4; } }
+
+        .photo-item {
+            break-inside: avoid; margin-bottom: 16px; border-radius: 16px;
+            overflow: hidden; box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15);
+            cursor: pointer; background: #fff;
+        }
+        .photo-item:active { transform: scale(0.98); }
+        .photo-item > img { width: 100%; display: block; }
+        .photo-body { background: rgba(255, 255, 255, 0.9); padding: 12px; }
+        .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .photo-title { color: var(--pink-700); font-size: 14px; font-weight: 500; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .photo-dress { color: var(--pink-400); font-size: 12px; margin-top: 4px; }
+
+        .modal { position: fixed; inset: 0; z-index: 50; display: none; }
+        .modal.open { display: block; }
+        .modal-overlay { position: absolute; inset: 0; background: rgba(139, 34, 82, 0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+        .modal-panel {
+            position: absolute; top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%; max-width: 28rem; background: #fff;
+            border-radius: 24px; padding: 20px 24px;
+            box-shadow: 0 8px 30px rgba(139, 34, 82, 0.25);
+        }
+        @media (max-width: 640px) {
+            .modal-panel {
+                top: auto; bottom: 0; left: 0; right: 0;
+                transform: none; width: 100%; max-width: 100%;
+                border-radius: 24px 24px 0 0; max-height: 92vh; overflow-y: auto;
+                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+            }
+        }
+
+        .modal-title { font-size: 20px; color: var(--pink-700); text-align: center; margin: 0 0 20px; }
+        @media (min-width: 640px) { .modal-title { font-size: 24px; } }
+        .modal-foot { display: flex; gap: 12px; margin-top: 24px; }
+        .modal-foot .btn-ghost, .modal-foot .btn-primary { flex: 1; padding: 12px; }
+
+        .detail-media { aspect-ratio: 3 / 4; background: var(--cream); overflow: hidden; }
+        .detail-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .detail-media-photo { max-height: 60vh; overflow: hidden; }
+        .detail-body { padding: 20px 24px; }
+        @media (min-width: 640px) { .detail-body { padding: 24px; } }
+        .detail-title { font-size: 20px; color: var(--pink-700); margin: 0 0 12px; }
+        .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+        .detail-note { color: #4b5563; font-size: 14px; margin: 0 0 16px; }
+        .detail-time { color: var(--pink-400); font-size: 12px; }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="title-row">
+                <span>🎀</span>
+                <h1 class="app-title title-font">洛丽塔衣橱</h1>
+                <span>🎀</span>
+            </div>
+            <p class="subtitle">你的专属Lolita穿搭管家</p>
+        </div>
+
+        <nav class="app-nav">
+            <button class="tab-btn active" data-tab="wardrobe" onclick="switchTab('wardrobe')">
+                <span class="icon">👗</span><span>我的衣柜</span>
+            </button>
+            <button class="tab-btn" data-tab="ai" onclick="switchTab('ai')">
+                <span class="icon">💬</span><span>穿搭顾问</span>
+            </button>
+            <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">
+                <span class="icon">📸</span><span>照片墙</span>
+            </button>
+        </nav>
+    </header>
+
+    <main class="app-main">
+        <section id="wardrobe-tab" class="fade-in">
+            <div class="section-head">
+                <h2 class="section-title title-font">🌸 我的洛丽塔衣柜</h2>
+                <button onclick="openAddDressModal()" class="btn-primary">✨ 添加裙子</button>
+            </div>
+
+            <div id="dress-grid" class="dress-grid"></div>
+
+            <div id="wardrobe-empty" class="empty-state hidden">
+                <div class="empty-icon float-anim">👗</div>
+                <h3 class="empty-title title-font">衣柜空空如也</h3>
+                <p class="empty-text">点击上方按钮，添加你的第一条Lolita小裙子吧～</p>
+                <button onclick="openAddDressModal()" class="btn-primary">开始添加</button>
+            </div>
+        </section>
+
+        <section id="ai-tab" class="hidden fade-in">
+            <div style="text-align:center; margin-bottom:16px;">
+                <h2 class="section-title title-font" style="margin-bottom:4px;">💫 穿搭顾问 AI</h2>
+                <p class="subtitle">告诉我你的场景和心情，为你推荐最合适的小裙子</p>
+            </div>
+
+            <div id="chat-container" class="chat-box card-shadow">
+                <div class="chat-list" id="chat-messages">
+                    <div class="chat-row">
+                        <div class="avatar">🎀</div>
+                        <div class="bubble ai">
+                            <p>你好呀～我是你的专属Lolita穿搭顾问小洛！💕<br><br>告诉我你今天要去哪里、心情如何，或者有什么风格偏好，我来帮你从衣柜里挑选最合适的小裙子哦～</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-row">
+                <input type="text" id="chat-input" placeholder="比如：明天要去参加茶会，想穿甜系..."
+                       class="input" style="flex:1;" onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()" class="btn-primary">发送</button>
+            </div>
+
+            <div class="quick-row">
+                <button onclick="quickAsk('去参加茶会穿什么？')" class="chip">🍵 茶会穿搭</button>
+                <button onclick="quickAsk('日常出门逛街')" class="chip">🛍️ 日常逛街</button>
+                <button onclick="quickAsk('约会穿什么好呢')" class="chip">💕 约会穿搭</button>
+                <button onclick="quickAsk('去漫展穿哪套')" class="chip">🎭 漫展穿搭</button>
+            </div>
+        </section>
+
+        <section id="gallery-tab" class="hidden fade-in">
+            <div class="section-head">
+                <h2 class="section-title title-font">🌷 穿搭照片墙</h2>
+                <button onclick="openAddPhotoModal()" class="btn-primary">📷 上传照片</button>
+            </div>
+
+            <div id="category-bar" class="cat-bar"></div>
+            <div id="photo-wall" class="masonry"></div>
+
+            <div id="gallery-empty" class="empty-state hidden">
+                <div class="empty-icon float-anim">📸</div>
+                <h3 class="empty-title title-font">还没有照片</h3>
+                <p class="empty-text">记录每一次美美的穿搭瞬间吧～</p>
+                <button onclick="openAddPhotoModal()" class="btn-primary">上传第一张</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="add-dress-modal" class="modal">
+        <div class="modal-overlay" onclick="closeAddDressModal()"></div>
+        <div class="modal-panel">
+            <h3 class="modal-title title-font">✨ 添加新裙子</h3>
+
+            <div class="field">
+                <label>裙子图片</label>
+                <div id="image-preview" class="hidden" style="text-align:center; margin-bottom:12px;">
+                    <img id="preview-img" style="max-height:160px; border-radius:12px;" alt="预览">
+                </div>
+                <div class="upload-grid">
+                    <div class="upload-option" onclick="document.getElementById('dress-album').click()">
+                        <div class="upload-icon">🖼️</div>
+                        <div class="upload-label">从相册选择</div>
+                    </div>
+                    <div class="upload-option" onclick="document.getElementById('dress-capture').click()">
+                        <div class="upload-icon">📷</div>
+                        <div class="upload-label">拍照上传</div>
+                    </div>
+                </div>
+                <input type="file" id="dress-album" accept="image/*" class="hidden" onchange="pickDressImage(event)">
+                <input type="file" id="dress-capture" accept="image/*" capture="environment" class="hidden" onchange="pickDressImage(event)">
+            </div>
+
+            <div class="field">
+                <label>裙子名称</label>
+                <input type="text" id="dress-name" placeholder="例如：天使街道" class="input">
+            </div>
+
+            <div class="field">
+                <label>风格类型</label>
+                <select id="dress-style" class="input">
+                    <option value="甜系">🍬 甜系 Sweet</option>
+                    <option value="哥特">🦇 哥特 Gothic</option>
+                    <option value="古典">🌹 古典 Classical</option>
+                    <option value="中华风">🏮 中华风 Qi</option>
+                    <option value="和风">🎋 和风 Wa</option>
+                    <option value="朋克">⚡ 朋克 Punk</option>
+                    <option value="田园">🌻 田园 Country</option>
+                    <option value="军lo">🎖️ 军lo</option>
+                    <option value="日常">🌸 日常 Casual</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>颜色主调</label>
+                <select id="dress-color" class="input">
+                    <option value="粉色">💗 粉色系</option>
+                    <option value="蓝色">💙 蓝色系</option>
+                    <option value="紫色">💜 紫色系</option>
+                    <option value="黑色">🖤 黑色系</option>
+                    <option value="白色">🤍 白色系</option>
+                    <option value="红色">❤️ 红色系</option>
+                    <option value="绿色">💚 绿色系</option>
+                    <option value="米色">🤎 米色系</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label class="label-hint">适合场景</label>
+                <div class="preview-list" id="scene-tags">
+                    <span class="tag chip scene-tag" data-scene="茶会" onclick="toggleSceneTag(this)">茶会</span>
+                    <span class="tag chip scene-tag" data-scene="约会" onclick="toggleSceneTag(this)">约会</span>
+                    <span class="tag chip scene-tag" data-scene="日常" onclick="toggleSceneTag(this)">日常</span>
+                    <span class="tag chip scene-tag" data-scene="漫展" onclick="toggleSceneTag(this)">漫展</span>
+                    <span class="tag chip scene-tag" data-scene="拍照" onclick="toggleSceneTag(this)">拍照</span>
+                    <span class="tag chip scene-tag" data-scene="逛街" onclick="toggleSceneTag(this)">逛街</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>备注</label>
+                <textarea id="dress-note" rows="2" placeholder="版型、小物搭配等..." class="input"></textarea>
+            </div>
+
+            <div class="modal-foot">
+                <button onclick="closeAddDressModal()" class="btn-ghost">取消</button>
+                <button onclick="saveDress()" class="btn-primary">保存到衣柜</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="add-photo-modal" class="modal">
+        <div class="modal-overlay" onclick="closeAddPhotoModal()"></div>
+        <div class="modal-panel">
+            <h3 class="modal-title title-font">📷 上传穿搭照片</h3>
+
+            <div class="field">
+                <label>照片（可一次多选）</label>
+                <div id="photo-preview-wrap" class="hidden" style="margin-bottom:12px;">
+                    <div id="photo-preview-list" class="preview-list"></div>
+                </div>
+                <div class="upload-grid">
+                    <div class="upload-option" onclick="document.getElementById('photo-album').click()">
+                        <div class="upload-icon">🖼️</div>
+                        <div class="upload-label">从相册多选</div>
+                    </div>
+                    <div class="upload-option" onclick="document.getElementById('photo-capture').click()">
+                        <div class="upload-icon">📷</div>
+                        <div class="upload-label">拍照上传</div>
+                    </div>
+                </div>
+                <input type="file" id="photo-album" accept="image/*" multiple class="hidden" onchange="pickPhotos(event)">
+                <input type="file" id="photo-capture" accept="image/*" capture="environment" class="hidden" onchange="pickPhotos(event)">
+            </div>
+
+            <div class="field">
+                <label>照片分类</label>
+                <select id="photo-category" class="input">
+                    <option value="茶会">🍵 茶会</option>
+                    <option value="约会">💕 约会</option>
+                    <option value="日常">🌸 日常</option>
+                    <option value="漫展">🎭 漫展</option>
+                    <option value="拍照">📸 拍照写真</option>
+                    <option value="逛街">🛍️ 逛街出游</option>
+                    <option value="其他">🌙 其他</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>穿搭场景</label>
+                <input type="text" id="photo-scene" placeholder="例如：春日茶会、迪士尼游玩..." class="input">
+            </div>
+
+            <div class="field">
+                <label>穿的裙子</label>
+                <select id="photo-dress" class="input">
+                    <option value="">选择裙子（可选）</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>心情记录</label>
+                <textarea id="photo-mood" rows="2" placeholder="今天的穿搭心得..." class="input"></textarea>
+            </div>
+
+            <div class="modal-foot">
+                <button onclick="closeAddPhotoModal()" class="btn-ghost">取消</button>
+                <button onclick="savePhotos()" class="btn-primary">保存照片</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="detail-modal" class="modal">
+        <div class="modal-overlay" onclick="closeDetail()"></div>
+        <div class="modal-panel" style="padding:0; overflow:hidden;">
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <script>
+        const DRESS_KEY = 'lolita_dresses';
+        const PHOTO_KEY = 'lolita_photos';
+
+        function safeGet(key) {
+            try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+        }
+
+        let dresses = safeGet(DRESS_KEY) || [];
+        let photos = safeGet(PHOTO_KEY) || [];
+        let selectedScenes = [];
+        let currentImageData = '';
+        let pendingPhotoFiles = [];
+        let activeCategory = '全部';
+
+        const CATEGORIES = ['全部', '茶会', '约会', '日常', '漫展', '拍照', '逛街', '其他'];
+
+        photos = photos.map(p => ({ category: '未分类', ...p }));
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDresses();
+            renderCategoryBar();
+            renderPhotos();
+            updateDressSelect();
+        });
+
+        function saveData() {
+            try {
+                localStorage.setItem(DRESS_KEY, JSON.stringify(dresses));
+                localStorage.setItem(PHOTO_KEY, JSON.stringify(photos));
+            } catch (e) {
+                alert('存储空间不足啦～手机浏览器本地容量有限，建议删除一些旧照片后再试');
+            }
+        }
+
+        function compressImage(file, maxSize = 1200, quality = 0.82) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxSize || height > maxSize) {
+                            const ratio = Math.min(maxSize / width, maxSize / height);
+                            width = Math.round(width * ratio);
+                            height = Math.round(height * ratio);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(0, 0, width, height);
+                        ctx.drawImage(img, 0, 0, width, height);
+                        try { resolve(canvas.toDataURL('image/jpeg', quality)); }
+                        catch (err) { resolve(e.target.result); }
+                    };
+                    img.onerror = () => resolve(e.target.result);
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('main section').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName + '-tab').classList.remove('hidden');
+            document.querySelector('[data-tab="' + tabName + '"]').classList.add('active');
+        }
+
+        function renderDresses() {
+            const grid = document.getElementById('dress-grid');
+            const empty = document.getElementById('wardrobe-empty');
+
+            if (dresses.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+
+            empty.classList.add('hidden');
+            grid.innerHTML = dresses.map((dress, index) => `
+                <div class="dress-card" onclick="showDressDetail(${index})">
+                    <div class="dress-thumb">
+                        ${dress.image ? `<img src="${dress.image}" alt="${escapeHtml(dress.name)}">` :
+                          `<div class="placeholder">👗</div>`}
+                    </div>
+                    <div class="dress-body">
+                        <h4 class="dress-name">${escapeHtml(dress.name || '未命名')}</h4>
+                        <div class="dress-tags">
+                            <span class="tag">${escapeHtml(dress.style || '未分类')}</span>
+                            <span class="tag">${escapeHtml(dress.color || '')}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openAddDressModal() {
+            document.getElementById('add-dress-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            resetDressForm();
+        }
+
+        function closeAddDressModal() {
+            document.getElementById('add-dress-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function resetDressForm() {
+            document.getElementById('dress-name').value = '';
+            document.getElementById('dress-style').value = '甜系';
+            document.getElementById('dress-color').value = '粉色';
+            document.getElementById('dress-note').value = '';
+            document.getElementById('image-preview').classList.add('hidden');
+            currentImageData = '';
+            selectedScenes = [];
+            document.querySelectorAll('.scene-tag').forEach(tag => {
+                tag.style.background = '';
+                tag.style.color = '';
+            });
+        }
+
+        async function pickDressImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            currentImageData = await compressImage(file);
+            document.getElementById('preview-img').src = currentImageData;
+            document.getElementById('image-preview').classList.remove('hidden');
+            event.target.value = '';
+        }
+
+        function toggleSceneTag(el) {
+            const scene = el.dataset.scene;
+            const index = selectedScenes.indexOf(scene);
+            if (index > -1) {
+                selectedScenes.splice(index, 1);
+                el.style.background = '';
+                el.style.color = '';
+            } else {
+                selectedScenes.push(scene);
+                el.style.background = 'linear-gradient(135deg, #ff69b4, #ff1493)';
+                el.style.color = 'white';
+            }
+        }
+
+        function saveDress() {
+            const name = document.getElementById('dress-name').value.trim();
+            if (!name) { alert('请输入裙子名称～'); return; }
+
+            const dress = {
+                id: Date.now(),
+                name: name,
+                style: document.getElementById('dress-style').value,
+                color: document.getElementById('dress-color').value,
+                scenes: [...selectedScenes],
+                note: document.getElementById('dress-note').value.trim(),
+                image: currentImageData,
+                createTime: new Date().toLocaleString()
+            };
+
+            dresses.unshift(dress);
+            saveData();
+            renderDresses();
+            updateDressSelect();
+            closeAddDressModal();
+        }
+
+        function showDressDetail(index) {
+            const dress = dresses[index];
+            const content = document.getElementById('detail-content');
+
+            content.innerHTML = `
+                <div class="detail-media">
+                    ${dress.image ? `<img src="${dress.image}" alt="${escapeHtml(dress.name)}">` :
+                      `<div class="placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;">👗</div>`}
+                </div>
+                <div class="detail-body">
+                    <h3 class="detail-title title-font">${escapeHtml(dress.name)}</h3>
+                    <div class="detail-tags">
+                        <span class="tag">${escapeHtml(dress.style)}</span>
+                        <span class="tag">${escapeHtml(dress.color)}</span>
+                        ${(dress.scenes || []).map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}
+                    </div>
+                    ${dress.note ? `<p class="detail-note">📝 ${escapeHtml(dress.note)}</p>` : ''}
+                    <p class="detail-time">添加于 ${dress.createTime}</p>
+                    <div class="modal-foot">
+                        <button onclick="deleteDress(${index})" class="btn-ghost">删除</button>
+                        <button onclick="closeDetail()" class="btn-primary">关闭</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetail() {
+            document.getElementById('detail-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function deleteDress(index) {
+            if (confirm('确定要删除这条裙子吗？')) {
+                dresses.splice(index, 1);
+                saveData();
+                renderDresses();
+                updateDressSelect();
+                closeDetail();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'ai');
+            }, 800);
+        }
+
+        function quickAsk(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+
+        function addChatMessage(text, type) {
+            const container = document.getElementById('chat-messages');
+            const isUser = type === 'user';
+
+            const messageHtml = `
+                <div class="chat-row ${isUser ? 'reverse' : ''} fade-in">
+                    <div class="avatar ${isUser ? 'user' : ''}">${isUser ? '👤' : '🎀'}</div>
+                    <div class="bubble ${isUser ? 'user' : 'ai'}">
+                        <p>${escapeHtml(text)}</p>
+                    </div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML('beforeend', messageHtml);
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const msg = userMessage.toLowerCase();
+
+            if (dresses.length === 0) {
+                return '哎呀～你的衣柜还是空的呢！先去「我的衣柜」添加几条小裙子，我就能帮你搭配啦～💕';
+            }
+
+            let targetScenes = [];
+            let targetStyle = '';
+            let targetColor = '';
+
+            if (msg.includes('茶会')) targetScenes.push('茶会');
+            if (msg.includes('约会')) targetScenes.push('约会');
+            if (msg.includes('日常') || msg.includes('上学') || msg.includes('上班')) targetScenes.push('日常');
+            if (msg.includes('漫展') || msg.includes('漫')) targetScenes.push('漫展');
+            if (msg.includes('拍照') || msg.includes('写真') || msg.includes('摄影')) targetScenes.push('拍照');
+            if (msg.includes('逛街') || msg.includes('出门') || msg.includes('玩')) targetScenes.push('逛街');
+
+            if (msg.includes('甜') || msg.includes('可爱')) targetStyle = '甜系';
+            if (msg.includes('哥特') || msg.includes('暗黑') || msg.includes('酷')) targetStyle = '哥特';
+            if (msg.includes('古典') || msg.includes('优雅') || msg.includes('端庄')) targetStyle = '古典';
+            if (msg.includes('中华') || msg.includes('国风')) targetStyle = '中华风';
+            if (msg.includes('和') || msg.includes('日式')) targetStyle = '和风';
+
+            if (msg.includes('粉色')) targetColor = '粉色';
+            if (msg.includes('蓝色')) targetColor = '蓝色';
+            if (msg.includes('黑色')) targetColor = '黑色';
+            if (msg.includes('白色')) targetColor = '白色';
+            if (msg.includes('紫色')) targetColor = '紫色';
+            if (msg.includes('红色')) targetColor = '红色';
+
+            const scoredDresses = dresses.map((dress) => {
+                let score = 0;
+                if (targetScenes.length > 0) {
+                    const matchCount = targetScenes.filter(s => (dress.scenes || []).includes(s)).length;
+                    score += matchCount * 30;
+                }
+                if (targetStyle && dress.style === targetStyle) score += 40;
+                if (targetColor && dress.color === targetColor) score += 20;
+                return { dress, score };
+            });
+
+            scoredDresses.sort((a, b) => b.score - a.score);
+            const topMatch = scoredDresses[0];
+            let response = '';
+
+            if (topMatch.score > 0) {
+                response = `根据你的需求，我为你推荐——\n\n🎀 《${topMatch.dress.name}》\n\n`;
+                response += `风格：${topMatch.dress.style}｜色系：${topMatch.dress.color}\n`;
+                if ((topMatch.dress.scenes || []).length > 0) {
+                    response += `适合场景：${topMatch.dress.scenes.join('、')}\n`;
+                }
+
+                if (targetScenes.includes('茶会')) {
+                    response += '\n💡 穿搭小贴士：茶会场合建议搭配蕾丝手作帽、优雅的中跟鞋，再配上一双蕾丝手套，整体造型更加精致得体哦～';
+                } else if (targetScenes.includes('约会')) {
+                    response += '\n💡 穿搭小贴士：约会可以选择浅色系，搭配可爱的蝴蝶结发饰和小皮鞋，温柔又甜美，一定会留下好印象～';
+                } else if (targetScenes.includes('漫展')) {
+                    response += '\n💡 穿搭小贴士：漫展人多，建议选择行动方便的款式，搭配舒适的鞋子，可以多带些小物配饰丰富造型！';
+                } else if (targetScenes.includes('日常')) {
+                    response += '\n💡 穿搭小贴士：日常穿搭建议简约为主，可以搭配外套增加实用性，舒适自在最重要～';
+                } else {
+                    response += '\n💡 穿搭小贴士：记得搭配同风格的小物和鞋子，整体造型会更加协调完整哦～';
+                }
+
+                if (scoredDresses.length > 1 && scoredDresses[1].score > 0) {
+                    response += `\n\n备选方案：${scoredDresses[1].dress.name} 也很合适呢～`;
+                }
+            } else {
+                const randomDress = dresses[Math.floor(Math.random() * dresses.length)];
+                response = `让我看看你的衣柜～今天推荐你穿\n\n🎀 《${randomDress.name}》\n\n`;
+                response += `${randomDress.style}风格的${randomDress.color}小裙子，心情都会变好呢～\n\n`;
+                response += '你可以告诉我具体的场合和偏好，我来帮你精准搭配哦～💕';
+            }
+
+            return response;
+        }
+
+        function renderCategoryBar() {
+            const bar = document.getElementById('category-bar');
+            bar.innerHTML = CATEGORIES.map(cat => {
+                const count = cat === '全部' ? photos.length : photos.filter(p => p.category === cat).length;
+                return `<button class="chip ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat} ${count}</button>`;
+            }).join('');
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderCategoryBar();
+            renderPhotos();
+        }
+
+        function renderPhotos() {
+            const wall = document.getElementById('photo-wall');
+            const empty = document.getElementById('gallery-empty');
+
+            const filtered = activeCategory === '全部'
+                ? photos
+                : photos.filter(p => p.category === activeCategory);
+
+            if (photos.length === 0) {
+                wall.innerHTML = '';
+                empty.classList.remove('hidden');
+                empty.querySelector('h3').textContent = '还没有照片';
+                empty.querySelector('p').textContent = '记录每一次美美的穿搭瞬间吧～';
+                return;
+            }
+
+            if (filtered.length === 0) {
+                wall.innerHTML = '';
+                empty.classList.remove('hidden');
+                empty.querySelector('h3').textContent = '该分类下还没有照片';
+                empty.querySelector('p').textContent = '切换其他分类看看，或上传新照片～';
+                return;
+            }
+
+            empty.classList.add('hidden');
+            wall.innerHTML = filtered.map(photo => {
+                const index = photos.indexOf(photo);
+                return `
+                <div class="photo-item" onclick="showPhotoDetail(${index})">
+                    <img src="${photo.image}" alt="穿搭照片">
+                    <div class="photo-body">
+                        <div class="photo-head">
+                            <p class="photo-title">${escapeHtml(photo.scene || '穿搭记录')}</p>
+                            <span class="tag" style="flex-shrink:0;">${escapeHtml(photo.category || '其他')}</span>
+                        </div>
+                        ${photo.dressName ? `<p class="photo-dress">👗 ${escapeHtml(photo.dressName)}</p>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function openAddPhotoModal() {
+            document.getElementById('add-photo-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            resetPhotoForm();
+        }
+
+        function closeAddPhotoModal() {
+            document.getElementById('add-photo-modal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        function resetPhotoForm() {
+            document.getElementById('photo-scene').value = '';
+            document.getElementById('photo-mood').value = '';
+            document.getElementById('photo-dress').value = '';
+            document.getElementById('photo-category').value = '茶会';
+            document.getElementById('photo-preview-wrap').classList.add('hidden');
+            document.getElementById('photo-preview-list').innerHTML = '';
+            pendingPhotoFiles = [];
+        }
+
+        async function pickPhotos(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            for (const file of files) {
+                const compressed = await compressImage(file);
+                pendingPhotoFiles.push(compressed);
+            }
+
+            const list = document.getElementById('photo-preview-list');
+            list.innerHTML = pendingPhotoFiles.map((src, i) =>
+                `<img src="${src}" alt="预览${i + 1}">`
+            ).join('');
+            document.getElementById('photo-preview-wrap').classList.remove('hidden');
+            event.target.value = '';
+        }
+
+        function updateDressSelect() {
+            const select = document.getElementById('photo-dress');
+            select.innerHTML = '<option value="">选择裙子（可选）</option>' +
+                dresses.map(d => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+        }
+
+        function savePhotos() {
+            if (pendingPhotoFiles.length === 0) {
+                alert('请先从相册选择或拍摄照片～');
+                return;
+            }
+
+            const dressId = document.getElementById('photo-dress').value;
+            const dress = dresses.find(d => d.id == dressId);
+            const category = document.getElementById('photo-category').value;
+            const scene = document.getElementById('photo-scene').value.trim();
+            const mood = document.getElementById('photo-mood').value.trim();
+            const now = Date.now();
+
+            pendingPhotoFiles.forEach((image, i) => {
+                photos.unshift({
+                    id: now + i,
+                    image: image,
+                    category: category,
+                    scene: scene,
+                    dressId: dressId,
+                    dressName: dress ? dress.name : '',
+                    mood: mood,
+                    createTime: new Date().toLocaleString()
+                });
+            });
+
+            saveData();
+            renderCategoryBar();
+            renderPhotos();
+            closeAddPhotoModal();
+        }
+
+        function showPhotoDetail(index) {
+            const photo = photos[index];
+            const content = document.getElementById('detail-content');
+
+            content.innerHTML = `
+                <div class="detail-media-photo">
+                    <img src="${photo.image}" alt="穿搭照片">
+                </div>
+                <div class="detail-body">
+                    <div class="photo-head" style="margin-bottom:8px;">
+                        <h3 class="detail-title" style="margin:0; font-size:18px;">${escapeHtml(photo.scene || '穿搭记录')}</h3>
+                        <span class="tag" style="flex-shrink:0;">${escapeHtml(photo.category || '其他')}</span>
+                    </div>
+                    ${photo.dressName ? `<p class="photo-dress" style="margin-bottom:8px;">👗 ${escapeHtml(photo.dressName)}</p>` : ''}
+                    ${photo.mood ? `<p class="detail-note">💭 ${escapeHtml(photo.mood)}</p>` : ''}
+                    <p class="detail-time">${photo.createTime}</p>
+                    <div class="modal-foot">
+                        <button onclick="deletePhoto(${index})" class="btn-ghost">删除</button>
+                        <button onclick="closeDetail()" class="btn-primary">关闭</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function deletePhoto(index) {
+            if (confirm('确定要删除这张照片吗？')) {
+                photos.splice(index, 1);
+                saveData();
+                renderCategoryBar();
+                renderPhotos();
+                closeDetail();
+            }
+        }
+
+        function escapeHtml(str) {
+            if (str == null) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+    </script>
+</body>
+</html>
