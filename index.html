@@ -5,768 +5,1552 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <title>洛丽塔衣橱 · Lolita Wardrobe</title>
+    <meta name="apple-mobile-web-app-title" content="洛丽塔衣橱">
+    <meta name="theme-color" content="#ffb6c1">
+    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIuazleaYjuWkseayoijgIExvbGl0YSBXYXJkcm9iZSIsCiAgInNob3J0X25hbWUiOiAi5rOV6L6r5LiK56GLIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNmZmY1ZjciLAogICJ0aGVtZV9jb2xvciI6ICIjZmZiNmMxIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLDxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgMTAwIDEwMCc+PGNpcmNsZSBjeD0nNTAnIGN5PSc1MCcgcj0nNDUnIGZpbGw9JyNkZjQ4OTgnLz48dGV4dCB4PSc1MCcgeT0nNjAnIGZvbnQtc2l6ZT0nNDAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9J3doaXRlJz7wn5ScPC90ZXh0Pjwvc3ZnPiIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+    <title>洛丽塔衣橱</title>
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
         :root {
             --primary-pink: #ffb6c1;
             --deep-pink: #ff69b4;
             --cream: #fff5f7;
             --lace: #ffe4e9;
             --wine: #8b2252;
-            --pink-700: #be185d;
-            --pink-400: #f9a8c4;
+            --text-main: #5a2d45;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
 
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-        html, body { margin: 0; padding: 0; }
-
-        html, body { touch-action: manipulation; }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', 'Microsoft YaHei', 'ZCOOL XiaoWei', 'Ma Shan Zheng', sans-serif;
+        html, body {
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
             background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 50%, #ffd6e0 100%);
-            min-height: 100vh;
-            padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
-            -webkit-text-size-adjust: 100%;
-            color: #374151;
+            color: var(--text-main);
+            overflow-x: hidden;
         }
 
-        img { max-width: 100%; }
-
-        .hidden { display: none !important; }
-
-        .title-font { font-family: 'Ma Shan Zheng', 'PingFang SC', cursive; }
-
-        .card-shadow {
-            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15),
-                        0 4px 10px rgba(139, 34, 82, 0.1);
-        }
-
+        /* 顶部导航 */
         .app-header {
-            position: sticky; top: 0; z-index: 40;
+            position: sticky;
+            top: 0;
+            z-index: 40;
             background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-bottom: 2px solid #ffd6e0;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #ffd6e0;
+            padding-top: env(safe-area-inset-top, 0px);
         }
 
-        .header-inner {
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 12px 6px;
+        }
+
+        .app-title {
+            flex: 1;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--wine);
+            letter-spacing: 2px;
+        }
+
+        .app-subtitle {
+            text-align: center;
+            font-size: 11px;
+            color: #d488a8;
+            margin-bottom: 10px;
+        }
+
+        .tab-bar {
+            display: flex;
+            border-top: 1px solid #ffeef2;
+        }
+
+        .tab-item {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 12px;
+            color: #c48aa3;
             position: relative;
-            max-width: 56rem; margin: 0 auto;
-            padding: 12px 16px 0;
+            transition: color 0.2s;
         }
 
-        .title-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
-        .app-title { font-size: 24px; color: var(--pink-700); margin: 0; }
-        .subtitle { text-align: center; color: var(--pink-400); font-size: 12px; margin: 2px 0 0; }
+        .tab-item.active { color: var(--wine); font-weight: 600; }
 
-        .app-nav {
-            max-width: 56rem; margin: 4px auto 0; padding: 0 16px;
-            display: flex; justify-content: space-around;
-            border-top: 1px solid var(--lace);
-        }
-
-        .tab-btn {
-            flex: 1; padding: 12px 4px; font-size: 14px;
-            display: flex; flex-direction: column; align-items: center; gap: 4px;
-            background: none; border: none; color: #666; cursor: pointer;
-            position: relative; font-family: inherit;
-        }
-        .tab-btn .icon { font-size: 20px; }
-        .tab-btn.active { color: var(--wine); font-weight: 700; }
-        .tab-btn.active::after {
-            content: ''; position: absolute; bottom: -4px; left: 50%;
-            transform: translateX(-50%); width: 60%; height: 3px;
-            background: linear-gradient(90deg, transparent, var(--deep-pink), transparent);
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: var(--deep-pink);
             border-radius: 2px;
         }
 
-        .app-main { max-width: 56rem; margin: 0 auto; padding: 20px 12px 0; }
-        @media (min-width: 640px) { .app-main { padding-left: 16px; padding-right: 16px; } }
+        .tab-icon { font-size: 20px; display: block; margin-bottom: 2px; }
 
-        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
-        .section-title { font-size: 20px; color: var(--pink-700); margin: 0; }
-        @media (min-width: 640px) { .section-title { font-size: 24px; } }
+        /* 主内容区 */
+        .app-content {
+            padding: 16px;
+            padding-bottom: calc(80px + var(--safe-bottom));
+            min-height: calc(100vh - 120px);
+        }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .page-title { font-size: 18px; font-weight: 600; color: var(--wine); }
 
         .btn-primary {
             background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
-            color: #fff; border: none; border-radius: 30px;
-            padding: 8px 16px; font-size: 14px; font-weight: 500;
-            cursor: pointer; font-family: inherit;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+            cursor: pointer;
         }
+
         .btn-primary:active { transform: scale(0.96); }
 
-        .btn-ghost {
-            flex: 1; padding: 12px; border-radius: 30px;
-            border: 2px solid #ffd6e0; color: #ec4899; background: #fff;
-            cursor: pointer; font-family: inherit; font-size: 14px;
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--deep-pink);
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+            cursor: pointer;
+            flex-shrink: 0;
         }
-        .btn-ghost:active { background: #fff5f7; }
 
-        .dress-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        @media (min-width: 640px) { .dress-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
-        @media (min-width: 1024px) { .dress-grid { grid-template-columns: repeat(4, 1fr); } }
+        /* 衣柜网格 */
+        .dress-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .dress-grid { grid-template-columns: repeat(3, 1fr); }
+        }
 
         .dress-card {
-            background: linear-gradient(145deg, #ffffff, #fff0f3);
-            border-radius: 16px; overflow: hidden; cursor: pointer;
-            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15), 0 4px 10px rgba(139, 34, 82, 0.1);
-            transition: transform 0.25s ease;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.12);
+            transition: transform 0.2s;
+            cursor: pointer;
         }
+
         .dress-card:active { transform: scale(0.97); }
-        @media (hover: hover) {
-            .dress-card:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25); }
+
+        .dress-img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: #fff0f3;
+            object-fit: cover;
         }
 
-        .dress-thumb { aspect-ratio: 3 / 4; background: var(--cream); overflow: hidden; }
-        .dress-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .dress-thumb .placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+        .dress-info { padding: 10px; }
 
-        .dress-body { padding: 12px; }
-        .dress-name { font-weight: 500; color: #9d174d; font-size: 14px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .dress-tags { display: flex; align-items: center; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+        .dress-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--wine);
+            margin-bottom: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dress-price {
+            font-size: 12px;
+            color: #e2588a;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
 
         .tag {
-            background: linear-gradient(135deg, #ffe4e9, #ffd1dc);
-            color: var(--wine); border-radius: 20px;
-            padding: 4px 12px; font-size: 12px; white-space: nowrap; display: inline-block;
+            display: inline-block;
+            background: #ffeef2;
+            color: #c25a82;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            margin-right: 4px;
+            margin-bottom: 4px;
         }
-        .chip {
-            background: linear-gradient(135deg, #ffe4e9, #ffd1dc);
-            color: var(--wine); border: none; border-radius: 20px;
-            padding: 4px 12px; font-size: 12px; white-space: nowrap;
-            cursor: pointer; font-family: inherit; transition: all 0.2s ease;
-        }
-        .chip.active { background: linear-gradient(135deg, #ff69b4, #ff1493); color: #fff; }
 
+        /* 空状态 */
         .empty-state {
-            background: repeating-linear-gradient(45deg, #fff5f7, #fff5f7 10px, #ffeef2 10px, #ffeef2 20px);
-            border-radius: 24px; padding: 40px 20px; text-align: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: repeating-linear-gradient(
+                45deg, #fff5f7, #fff5f7 10px, #ffeef2 10px, #ffeef2 20px
+            );
+            border-radius: 20px;
         }
-        @media (min-width: 640px) { .empty-state { padding: 48px; } }
-        .empty-icon { font-size: 60px; margin-bottom: 16px; }
-        .empty-title { font-size: 20px; color: #db2777; margin: 0 0 8px; }
-        .empty-text { color: var(--pink-400); font-size: 14px; margin: 0 0 24px; }
+
+        .empty-icon { font-size: 48px; margin-bottom: 12px; }
+        .empty-text { color: #c48aa3; font-size: 14px; margin-bottom: 16px; }
+
+        /* AI聊天 */
+        .ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .ai-title-wrap { text-align: center; flex: 1; }
+        .ai-title-wrap .page-title { margin-bottom: 2px; }
+        .ai-title-wrap .ai-sub { font-size: 12px; color: #c48aa3; }
 
         .chat-box {
-            background: rgba(255, 255, 255, 0.6); border-radius: 24px;
-            padding: 12px; margin-bottom: 12px; height: 62vh; overflow-y: auto;
-            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15), 0 4px 10px rgba(139, 34, 82, 0.1);
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            height: calc(100vh - 320px);
+            min-height: 360px;
+            padding: 12px;
+            overflow-y: auto;
+            margin-bottom: 12px;
+            box-shadow: inset 0 2px 8px rgba(255, 105, 180, 0.08);
         }
-        @media (min-width: 640px) { .chat-box { padding: 16px; height: 24rem; } }
 
-        .chat-list { display: flex; flex-direction: column; gap: 16px; }
-        .chat-row { display: flex; gap: 12px; }
-        .chat-row.reverse { flex-direction: row-reverse; }
-
-        .avatar {
-            width: 40px; height: 40px; border-radius: 50%;
-            background: linear-gradient(135deg, #f9a8d4, #ec4899);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 18px; flex-shrink: 0;
+        .chat-message {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: flex-start;
         }
-        .avatar.user { background: linear-gradient(135deg, #d8b4fe, #a855f7); }
 
-        .bubble { padding: 12px 16px; max-width: 80%; }
-        .bubble.user {
-            background: linear-gradient(135deg, #ffb6c1, #ff91a4); color: #fff;
-            border-radius: 20px 20px 5px 20px;
+        .chat-message.user { flex-direction: row-reverse; }
+
+        .chat-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
         }
-        .bubble.ai {
-            background: #fff; border: 1px solid var(--lace);
-            border-radius: 20px 20px 20px 5px;
+
+        .chat-message.user .chat-avatar {
+            background: linear-gradient(135deg, #d8b4fe, #a855f7);
         }
-        .bubble p { margin: 0; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
-        .bubble.user p { color: #fff; }
-        .bubble.ai p { color: #374151; }
 
-        .chat-input-row { display: flex; gap: 8px; }
-        .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; justify-content: center; }
-
-        .field { margin-bottom: 16px; }
-        .field > label { display: block; font-size: 14px; color: #db2777; margin-bottom: 4px; }
-        .field .label-hint { margin-bottom: 8px; }
-
-        .input {
-            width: 100%; min-height: 44px;
-            border: 2px solid var(--lace); border-radius: 12px;
-            background: rgba(255, 255, 255, 0.8);
-            padding: 8px 16px; font-size: 14px; font-family: inherit;
+        .chat-bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
         }
-        .input:focus { border-color: var(--deep-pink); outline: none; box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2); }
-        textarea.input { resize: none; }
 
-        .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .upload-option {
-            border: 2px dashed var(--primary-pink); border-radius: 16px;
-            padding: 16px 10px; text-align: center; cursor: pointer;
+        .chat-message.ai .chat-bubble {
+            background: white;
+            border: 1px solid #ffe4e9;
+            border-top-left-radius: 6px;
+            color: var(--text-main);
         }
-        .upload-option:active { background: #fff0f3; }
-        .upload-icon { font-size: 30px; margin-bottom: 4px; }
-        .upload-label { color: #ec4899; font-size: 12px; }
 
-        .preview-list { display: flex; flex-wrap: wrap; gap: 8px; }
-        .preview-list img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 2px solid #ffd6e0; }
+        .chat-message.user .chat-bubble {
+            background: linear-gradient(135deg, #ffb6c1, #ff85a2);
+            color: white;
+            border-top-right-radius: 6px;
+        }
 
-        .cat-bar {
-            display: flex; gap: 8px; overflow-x: auto;
-            padding-bottom: 12px; margin-bottom: 8px;
+        .typing-dots span {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #d488a8;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+
+        .chat-input-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+
+        .chat-input {
+            flex: 1;
+            border: 2px solid #ffe4e9;
+            border-radius: 20px;
+            padding: 10px 16px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            outline: none;
+        }
+
+        .chat-input:focus { border-color: var(--deep-pink); }
+
+        .quick-questions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+        .quick-btn {
+            background: white;
+            border: 1px solid #ffd6e0;
+            color: #c25a82;
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        /* 照片墙分类 */
+        .category-bar {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 8px;
             scrollbar-width: none;
         }
-        .cat-bar::-webkit-scrollbar { display: none; }
 
-        .masonry { column-count: 2; column-gap: 12px; }
-        @media (min-width: 640px) { .masonry { column-count: 3; column-gap: 16px; } }
-        @media (min-width: 1024px) { .masonry { column-count: 4; } }
+        .category-bar::-webkit-scrollbar { display: none; }
+
+        .category-item {
+            flex-shrink: 0;
+            padding: 6px 14px;
+            background: white;
+            border-radius: 16px;
+            font-size: 13px;
+            color: #c48aa3;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .category-item.active {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* 日期分组 */
+        .date-group { margin-bottom: 18px; }
+
+        .date-group-header {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--wine);
+            margin: 14px 2px 10px;
+        }
+
+        .date-count { font-size: 11px; color: #c48aa3; font-weight: 400; }
+
+        .photo-wall-inner {
+            column-count: 2;
+            column-gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .photo-wall-inner { column-count: 3; }
+        }
 
         .photo-item {
-            break-inside: avoid; margin-bottom: 16px; border-radius: 16px;
-            overflow: hidden; box-shadow: 0 8px 30px rgba(255, 105, 180, 0.15);
-            cursor: pointer; background: #fff;
-        }
-        .photo-item:active { transform: scale(0.98); }
-        .photo-item > img { width: 100%; display: block; }
-        .photo-body { background: rgba(255, 255, 255, 0.9); padding: 12px; }
-        .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .photo-title { color: var(--pink-700); font-size: 14px; font-weight: 500; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .photo-dress { color: var(--pink-400); font-size: 12px; margin-top: 4px; }
-
-        .modal { position: fixed; inset: 0; z-index: 50; display: none; }
-        .modal.open { display: block; }
-        .modal-overlay { position: absolute; inset: 0; background: rgba(139, 34, 82, 0.3); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-
-        .modal-panel {
-            position: absolute; top: 50%; left: 50%;
-            transform: translate(-50%, -50%);
-            width: 90%; max-width: 28rem; background: #fff;
-            border-radius: 24px; padding: 20px 24px;
-            box-shadow: 0 8px 30px rgba(139, 34, 82, 0.25);
-        }
-        @media (max-width: 640px) {
-            .modal-panel {
-                top: auto; bottom: 0; left: 0; right: 0;
-                transform: none; width: 100%; max-width: 100%;
-                border-radius: 24px 24px 0 0; max-height: 92vh; overflow-y: auto;
-                padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-            }
+            break-inside: avoid;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.1);
+            cursor: pointer;
         }
 
-        .modal-title { font-size: 20px; color: var(--pink-700); text-align: center; margin: 0 0 20px; }
-        @media (min-width: 640px) { .modal-title { font-size: 24px; } }
-        .modal-foot { display: flex; gap: 12px; margin-top: 24px; }
-        .modal-foot .btn-ghost, .modal-foot .btn-primary { flex: 1; padding: 12px; }
+        .photo-item img { width: 100%; display: block; }
 
-        .detail-media { aspect-ratio: 3 / 4; background: var(--cream); overflow: hidden; }
-        .detail-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .detail-media-photo { max-height: 60vh; overflow: hidden; }
-        .detail-body { padding: 20px 24px; }
-        @media (min-width: 640px) { .detail-body { padding: 24px; } }
-        .detail-title { font-size: 20px; color: var(--pink-700); margin: 0 0 12px; }
-        .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-        .detail-note { color: #4b5563; font-size: 14px; margin: 0 0 16px; }
-        .detail-time { color: var(--pink-400); font-size: 12px; }
+        .photo-caption { padding: 8px 10px; }
 
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-        .float-anim { animation: float 3s ease-in-out infinite; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        .fade-in { animation: fadeIn 0.5s ease-out; }
+        .photo-scene { font-size: 12px; font-weight: 500; color: var(--wine); }
+        .photo-dress { font-size: 11px; color: #d488a8; margin-top: 2px; }
+        .photo-date-small { font-size: 10px; color: #e0a8bc; margin-top: 2px; }
+
+        /* 底部抽屉弹窗 */
+        .modal-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(80, 20, 50, 0.4);
+            z-index: 100;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-mask.show { display: block; opacity: 1; }
+
+        .drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 24px 24px 0 0;
+            padding: 20px;
+            padding-bottom: calc(20px + var(--safe-bottom));
+            z-index: 101;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .drawer.show { transform: translateY(0); }
+
+        .drawer-title { text-align: center; font-size: 17px; font-weight: 600; color: var(--wine); margin-bottom: 16px; }
+
+        .form-group { margin-bottom: 14px; }
+
+        .form-row { display: flex; gap: 10px; }
+        .form-row .form-group { flex: 1; }
+
+        .form-label { display: block; font-size: 13px; color: #c25a82; margin-bottom: 6px; }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            border: 2px solid #ffe4e9;
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-size: 14px;
+            background: #fffafb;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--deep-pink); }
+
+        .form-textarea { resize: none; height: 60px; }
+
+        .upload-area {
+            border: 2px dashed #ffd6e0;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            background: #fffafb;
+            cursor: pointer;
+        }
+
+        .upload-area.has-image { padding: 10px; }
+
+        .upload-icon { font-size: 32px; margin-bottom: 8px; }
+        .upload-text { font-size: 13px; color: #d488a8; }
+
+        .upload-preview { max-height: 200px; border-radius: 12px; margin: 0 auto; display: block; }
+
+        .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .scene-tag {
+            padding: 5px 12px;
+            background: #fff0f3;
+            color: #c25a82;
+            border-radius: 12px;
+            font-size: 12px;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .scene-tag.selected {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+        }
+
+        .btn-row { display: flex; gap: 10px; margin-top: 20px; }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            border-radius: 20px;
+            border: 2px solid #ffe4e9;
+            background: white;
+            color: #c25a82;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .btn-confirm {
+            flex: 1;
+            padding: 12px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+            cursor: pointer;
+        }
+
+        /* 详情弹窗 */
+        .detail-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 360px;
+            background: white;
+            border-radius: 20px;
+            z-index: 102;
+            display: none;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(80, 20, 50, 0.2);
+        }
+
+        .detail-modal.show { display: block; animation: popIn 0.25s ease forwards; }
+
+        @keyframes popIn {
+            to { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .detail-img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+
+        .detail-body { padding: 16px; }
+
+        .detail-name { font-size: 18px; font-weight: 600; color: var(--wine); margin-bottom: 10px; }
+
+        .detail-meta { margin: 10px 0; }
+
+        .detail-meta-row { display: flex; font-size: 13px; margin: 6px 0; line-height: 1.5; }
+        .detail-meta-label { color: #c48aa3; width: 64px; flex-shrink: 0; }
+        .detail-meta-value { color: #7a4a60; flex: 1; word-break: break-word; }
+
+        .detail-acc-label { font-size: 12px; color: #c25a82; margin-top: 12px; margin-bottom: 6px; }
+        .detail-acc { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; display: block; }
+
+        /* 小物列表 */
+        .accessory-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+        .acc-item { display: flex; gap: 10px; align-items: center; background: #fffafb; border-radius: 12px; padding: 8px; }
+        .acc-thumb { width: 52px; height: 52px; border-radius: 10px; overflow: hidden; background: #fff0f3; flex-shrink: 0; }
+        .acc-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .acc-item-info { flex: 1; min-width: 0; }
+        .acc-cat { font-size: 13px; color: var(--wine); font-weight: 600; }
+        .acc-del { width: 30px; height: 30px; border-radius: 50%; border: none; background: #ffeef2; color: #c25a82; cursor: pointer; flex-shrink: 0; }
+        .acc-chip-active { background: linear-gradient(135deg, #ffb6c1, #ff69b4) !important; color: white !important; }
+
+        .detail-acc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+        .detail-acc-grid figure { margin: 0; }
+        .detail-acc-grid img { width: 100%; height: 90px; object-fit: cover; border-radius: 10px; display: block; }
+        .detail-acc-grid figcaption { font-size: 10px; color: #c25a82; text-align: center; margin-top: 3px; }
+
+        .detail-note { font-size: 13px; color: #7a4a60; margin: 10px 0; line-height: 1.5; }
+        .detail-time { font-size: 11px; color: #d488a8; }
+
+        .tip-text {
+            font-size: 12px;
+            color: #a06880;
+            background: #fff0f3;
+            padding: 10px 12px;
+            border-radius: 10px;
+            line-height: 1.5;
+            margin-top: 8px;
+        }
+
+        /* 搜索结果 */
+        .search-section-title { font-size: 13px; font-weight: 600; color: var(--wine); margin: 14px 0 8px; }
+
+        .search-result-item {
+            display: flex;
+            gap: 10px;
+            background: #fffafb;
+            border-radius: 14px;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            align-items: center;
+        }
+
+        .search-thumb {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: #fff0f3;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            overflow: hidden;
+        }
+
+        .search-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .search-info { flex: 1; min-width: 0; }
+        .search-title { font-size: 13px; font-weight: 600; color: var(--wine); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .search-sub { font-size: 11px; color: #d488a8; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
     <header class="app-header">
-        <div class="header-inner">
-            <div class="title-row">
-                <span>🎀</span>
-                <h1 class="app-title title-font">洛丽塔衣橱</h1>
-                <span>🎀</span>
-            </div>
-            <p class="subtitle">你的专属Lolita穿搭管家</p>
+        <div class="title-row">
+            <button class="btn-icon" onclick="openSearch()" title="搜索">🔍</button>
+            <div class="app-title">🎀 洛丽塔衣橱 🎀</div>
+            <div style="width:36px;"></div>
         </div>
-
-        <nav class="app-nav">
-            <button class="tab-btn active" data-tab="wardrobe" onclick="switchTab('wardrobe')">
-                <span class="icon">👗</span><span>我的衣柜</span>
-            </button>
-            <button class="tab-btn" data-tab="ai" onclick="switchTab('ai')">
-                <span class="icon">💬</span><span>穿搭顾问</span>
-            </button>
-            <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">
-                <span class="icon">📸</span><span>照片墙</span>
-            </button>
+        <div class="app-subtitle">你的专属Lolita穿搭管家</div>
+        <nav class="tab-bar">
+            <div class="tab-item active" data-tab="wardrobe" onclick="switchTab('wardrobe')">
+                <span class="tab-icon">👗</span>
+                <span>我的衣柜</span>
+            </div>
+            <div class="tab-item" data-tab="ai" onclick="switchTab('ai')">
+                <span class="tab-icon">💬</span>
+                <span>穿搭顾问</span>
+            </div>
+            <div class="tab-item" data-tab="gallery" onclick="switchTab('gallery')">
+                <span class="tab-icon">📸</span>
+                <span>照片墙</span>
+            </div>
         </nav>
     </header>
 
-    <main class="app-main">
-        <section id="wardrobe-tab" class="fade-in">
-            <div class="section-head">
-                <h2 class="section-title title-font">🌸 我的洛丽塔衣柜</h2>
-                <button onclick="openAddDressModal()" class="btn-primary">✨ 添加裙子</button>
+    <main class="app-content">
+        <!-- 衣柜页面 -->
+        <section id="page-wardrobe" class="page active">
+            <div class="page-header">
+                <div class="page-title">🌸 我的衣柜</div>
+                <button class="btn-primary" onclick="openAddDress()">+ 添加裙子</button>
             </div>
 
             <div id="dress-grid" class="dress-grid"></div>
 
             <div id="wardrobe-empty" class="empty-state hidden">
-                <div class="empty-icon float-anim">👗</div>
-                <h3 class="empty-title title-font">衣柜空空如也</h3>
-                <p class="empty-text">点击上方按钮，添加你的第一条Lolita小裙子吧～</p>
-                <button onclick="openAddDressModal()" class="btn-primary">开始添加</button>
+                <div class="empty-icon">👗</div>
+                <div class="empty-text">衣柜空空如也<br>点击上方按钮添加第一条小裙子吧～</div>
+                <button class="btn-primary" onclick="openAddDress()">开始添加</button>
             </div>
         </section>
 
-        <section id="ai-tab" class="hidden fade-in">
-            <div style="text-align:center; margin-bottom:16px;">
-                <h2 class="section-title title-font" style="margin-bottom:4px;">💫 穿搭顾问 AI</h2>
-                <p class="subtitle">告诉我你的场景和心情，为你推荐最合适的小裙子</p>
+        <!-- AI穿搭顾问 -->
+        <section id="page-ai" class="page">
+            <div class="ai-header">
+                <button class="btn-icon" onclick="openAISettings()" title="AI设置">⚙️</button>
+                <div class="ai-title-wrap">
+                    <div class="page-title">💫 穿搭顾问 AI</div>
+                    <div class="ai-sub" id="ai-status-text">本地规则引擎</div>
+                </div>
+                <div style="width:36px;"></div>
             </div>
 
-            <div id="chat-container" class="chat-box card-shadow">
-                <div class="chat-list" id="chat-messages">
-                    <div class="chat-row">
-                        <div class="avatar">🎀</div>
-                        <div class="bubble ai">
-                            <p>你好呀～我是你的专属Lolita穿搭顾问小洛！💕<br><br>告诉我你今天要去哪里、心情如何，或者有什么风格偏好，我来帮你从衣柜里挑选最合适的小裙子哦～</p>
+            <div class="chat-box" id="chat-box">
+                <div id="chat-messages">
+                    <div class="chat-message ai">
+                        <div class="chat-avatar">🎀</div>
+                        <div class="chat-bubble">
+你好呀～我是你的专属Lolita穿搭顾问小洛！💕
+
+告诉我你今天要去哪里、心情如何，或者有什么风格偏好，我来帮你从衣柜里挑选最合适的小裙子哦～
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="chat-input-row">
-                <input type="text" id="chat-input" placeholder="比如：明天要去参加茶会，想穿甜系..."
-                       class="input" style="flex:1;" onkeypress="if(event.key==='Enter') sendMessage()">
-                <button onclick="sendMessage()" class="btn-primary">发送</button>
+            <div class="chat-input-bar">
+                <input type="text" id="chat-input" class="chat-input" placeholder="比如：明天去参加茶会，想穿甜系..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button class="btn-primary" onclick="sendMessage()">发送</button>
             </div>
 
-            <div class="quick-row">
-                <button onclick="quickAsk('去参加茶会穿什么？')" class="chip">🍵 茶会穿搭</button>
-                <button onclick="quickAsk('日常出门逛街')" class="chip">🛍️ 日常逛街</button>
-                <button onclick="quickAsk('约会穿什么好呢')" class="chip">💕 约会穿搭</button>
-                <button onclick="quickAsk('去漫展穿哪套')" class="chip">🎭 漫展穿搭</button>
+            <div class="quick-questions">
+                <button class="quick-btn" onclick="quickAsk('去参加茶会穿什么？')">🍵 茶会</button>
+                <button class="quick-btn" onclick="quickAsk('日常出门逛街')">🛍️ 逛街</button>
+                <button class="quick-btn" onclick="quickAsk('约会穿什么好呢')">💕 约会</button>
+                <button class="quick-btn" onclick="quickAsk('去漫展穿哪套')">🎭 漫展</button>
             </div>
         </section>
 
-        <section id="gallery-tab" class="hidden fade-in">
-            <div class="section-head">
-                <h2 class="section-title title-font">🌷 穿搭照片墙</h2>
-                <button onclick="openAddPhotoModal()" class="btn-primary">📷 上传照片</button>
+        <!-- 照片墙 -->
+        <section id="page-gallery" class="page">
+            <div class="page-header">
+                <div class="page-title">🌷 照片墙</div>
+                <button class="btn-primary" onclick="openAddPhoto()">+ 上传照片</button>
             </div>
 
-            <div id="category-bar" class="cat-bar"></div>
-            <div id="photo-wall" class="masonry"></div>
+            <div class="category-bar" id="category-bar">
+                <div class="category-item active" data-cat="all" onclick="filterCategory('all')">全部</div>
+                <div class="category-item" data-cat="茶会" onclick="filterCategory('茶会')">茶会</div>
+                <div class="category-item" data-cat="约会" onclick="filterCategory('约会')">约会</div>
+                <div class="category-item" data-cat="日常" onclick="filterCategory('日常')">日常</div>
+                <div class="category-item" data-cat="漫展" onclick="filterCategory('漫展')">漫展</div>
+                <div class="category-item" data-cat="写真" onclick="filterCategory('写真')">写真</div>
+                <div class="category-item" data-cat="出游" onclick="filterCategory('出游')">出游</div>
+                <div class="category-item" data-cat="其他" onclick="filterCategory('其他')">其他</div>
+            </div>
+
+            <div id="photo-wall"></div>
 
             <div id="gallery-empty" class="empty-state hidden">
-                <div class="empty-icon float-anim">📸</div>
-                <h3 class="empty-title title-font">还没有照片</h3>
-                <p class="empty-text">记录每一次美美的穿搭瞬间吧～</p>
-                <button onclick="openAddPhotoModal()" class="btn-primary">上传第一张</button>
+                <div class="empty-icon">📸</div>
+                <div class="empty-text">还没有照片<br>记录每一次美美的穿搭瞬间吧～</div>
+                <button class="btn-primary" onclick="openAddPhoto()">上传第一张</button>
             </div>
         </section>
     </main>
 
-    <div id="add-dress-modal" class="modal">
-        <div class="modal-overlay" onclick="closeAddDressModal()"></div>
-        <div class="modal-panel">
-            <h3 class="modal-title title-font">✨ 添加新裙子</h3>
+    <!-- 添加裙子抽屉 -->
+    <div class="modal-mask" id="dress-mask" onclick="closeAddDress()"></div>
+    <div class="drawer" id="dress-drawer">
+        <div class="drawer-title">✨ 添加新裙子</div>
 
-            <div class="field">
-                <label>裙子图片</label>
-                <div id="image-preview" class="hidden" style="text-align:center; margin-bottom:12px;">
-                    <img id="preview-img" style="max-height:160px; border-radius:12px;" alt="预览">
+        <div class="form-group">
+            <label class="form-label">裙子图片</label>
+            <div class="upload-area" id="dress-upload" onclick="document.getElementById('dress-file').click()">
+                <div id="dress-upload-placeholder">
+                    <div class="upload-icon">🖼️</div>
+                    <div class="upload-text">点击上传裙子图片<br><small>支持相册选择 / 拍照</small></div>
                 </div>
-                <div class="upload-grid">
-                    <div class="upload-option" onclick="document.getElementById('dress-album').click()">
-                        <div class="upload-icon">🖼️</div>
-                        <div class="upload-label">从相册选择</div>
-                    </div>
-                    <div class="upload-option" onclick="document.getElementById('dress-capture').click()">
-                        <div class="upload-icon">📷</div>
-                        <div class="upload-label">拍照上传</div>
-                    </div>
-                </div>
-                <input type="file" id="dress-album" accept="image/*" class="hidden" onchange="pickDressImage(event)">
-                <input type="file" id="dress-capture" accept="image/*" capture="environment" class="hidden" onchange="pickDressImage(event)">
+                <img id="dress-preview" class="upload-preview hidden" alt="预览">
+            </div>
+            <input type="file" id="dress-file" accept="image/*" capture="environment" class="hidden" onchange="handleDressImage(event)">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">裙子名称</label>
+            <input type="text" id="dress-name" class="form-input" placeholder="例如：天使街道">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">尺码</label>
+                <input type="text" id="dress-size" class="form-input" placeholder="例如：S / 均码 / M-L">
+            </div>
+            <div class="form-group">
+                <label class="form-label">价格</label>
+                <input type="text" id="dress-price" class="form-input" placeholder="例如：380">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">商家 / 店铺</label>
+            <input type="text" id="dress-merchant" class="form-input" placeholder="例如：店家名 / 代购渠道">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">风格类型</label>
+            <select id="dress-style" class="form-select">
+                <option value="甜系">🍬 甜系 Sweet</option>
+                <option value="哥特">🦇 哥特 Gothic</option>
+                <option value="古典">🌹 古典 Classical</option>
+                <option value="中华风">🏮 中华风 Qi</option>
+                <option value="和风">🎋 和风 Wa</option>
+                <option value="朋克">⚡ 朋克 Punk</option>
+                <option value="田园">🌻 田园 Country</option>
+                <option value="日常">🌸 日常 Casual</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">颜色主调</label>
+            <select id="dress-color" class="form-select">
+                <option value="粉色">💗 粉色系</option>
+                <option value="蓝色">💙 蓝色系</option>
+                <option value="紫色">💜 紫色系</option>
+                <option value="黑色">🖤 黑色系</option>
+                <option value="白色">🤍 白色系</option>
+                <option value="红色">❤️ 红色系</option>
+                <option value="绿色">💚 绿色系</option>
+                <option value="米色">🤎 米色系</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">适合场景（可多选）</label>
+            <div class="scene-tags" id="scene-tags">
+                <span class="scene-tag" data-scene="茶会" onclick="toggleScene(this)">茶会</span>
+                <span class="scene-tag" data-scene="约会" onclick="toggleScene(this)">约会</span>
+                <span class="scene-tag" data-scene="日常" onclick="toggleScene(this)">日常</span>
+                <span class="scene-tag" data-scene="漫展" onclick="toggleScene(this)">漫展</span>
+                <span class="scene-tag" data-scene="写真" onclick="toggleScene(this)">写真</span>
+                <span class="scene-tag" data-scene="出游" onclick="toggleScene(this)">出游</span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">配套小物（可选，可添加多张并分类）</label>
+            <div id="accessory-list" class="accessory-list"></div>
+
+            <div class="scene-tags" id="acc-category-tags">
+                <span class="scene-tag acc-chip-active" data-acc="手袖" onclick="pickAccCategory(this)">手袖</span>
+                <span class="scene-tag" data-acc="BNT" onclick="pickAccCategory(this)">BNT</span>
+                <span class="scene-tag" data-acc="内搭" onclick="pickAccCategory(this)">内搭</span>
+                <span class="scene-tag" data-acc="蝴蝶结" onclick="pickAccCategory(this)">蝴蝶结</span>
+                <span class="scene-tag" data-acc="拖尾" onclick="pickAccCategory(this)">拖尾</span>
+                <span class="scene-tag" data-acc="颈饰" onclick="pickAccCategory(this)">颈饰</span>
+                <span class="scene-tag" data-acc="发饰" onclick="pickAccCategory(this)">发饰</span>
+                <span class="scene-tag" data-acc="袜鞋" onclick="pickAccCategory(this)">袜鞋</span>
+                <span class="scene-tag" data-acc="其他" onclick="pickAccCategory(this)">其他</span>
             </div>
 
-            <div class="field">
-                <label>裙子名称</label>
-                <input type="text" id="dress-name" placeholder="例如：天使街道" class="input">
-            </div>
+            <input type="text" id="acc-custom-category" class="form-input" style="margin-top:8px;" placeholder="自定义分类（如：KC、手套、腰封）" oninput="onAccCustomInput()">
 
-            <div class="field">
-                <label>风格类型</label>
-                <select id="dress-style" class="input">
-                    <option value="甜系">🍬 甜系 Sweet</option>
-                    <option value="哥特">🦇 哥特 Gothic</option>
-                    <option value="古典">🌹 古典 Classical</option>
-                    <option value="中华风">🏮 中华风 Qi</option>
-                    <option value="和风">🎋 和风 Wa</option>
-                    <option value="朋克">⚡ 朋克 Punk</option>
-                    <option value="田园">🌻 田园 Country</option>
-                    <option value="军lo">🎖️ 军lo</option>
-                    <option value="日常">🌸 日常 Casual</option>
-                </select>
+            <div class="upload-area" id="acc-upload" style="margin-top:10px;" onclick="document.getElementById('acc-file').click()">
+                <div class="upload-icon">🎀</div>
+                <div class="upload-text">点击添加一张小物照片<br><small>先选分类再上传，可重复添加多张</small></div>
             </div>
+            <input type="file" id="acc-file" accept="image/*" capture="environment" class="hidden" onchange="handleAccessoryImage(event)">
+        </div>
 
-            <div class="field">
-                <label>颜色主调</label>
-                <select id="dress-color" class="input">
-                    <option value="粉色">💗 粉色系</option>
-                    <option value="蓝色">💙 蓝色系</option>
-                    <option value="紫色">💜 紫色系</option>
-                    <option value="黑色">🖤 黑色系</option>
-                    <option value="白色">🤍 白色系</option>
-                    <option value="红色">❤️ 红色系</option>
-                    <option value="绿色">💚 绿色系</option>
-                    <option value="米色">🤎 米色系</option>
-                </select>
-            </div>
+        <div class="form-group">
+            <label class="form-label">备注</label>
+            <textarea id="dress-note" class="form-textarea" placeholder="版型、小物搭配等..."></textarea>
+        </div>
 
-            <div class="field">
-                <label class="label-hint">适合场景</label>
-                <div class="preview-list" id="scene-tags">
-                    <span class="tag chip scene-tag" data-scene="茶会" onclick="toggleSceneTag(this)">茶会</span>
-                    <span class="tag chip scene-tag" data-scene="约会" onclick="toggleSceneTag(this)">约会</span>
-                    <span class="tag chip scene-tag" data-scene="日常" onclick="toggleSceneTag(this)">日常</span>
-                    <span class="tag chip scene-tag" data-scene="漫展" onclick="toggleSceneTag(this)">漫展</span>
-                    <span class="tag chip scene-tag" data-scene="拍照" onclick="toggleSceneTag(this)">拍照</span>
-                    <span class="tag chip scene-tag" data-scene="逛街" onclick="toggleSceneTag(this)">逛街</span>
-                </div>
-            </div>
-
-            <div class="field">
-                <label>备注</label>
-                <textarea id="dress-note" rows="2" placeholder="版型、小物搭配等..." class="input"></textarea>
-            </div>
-
-            <div class="modal-foot">
-                <button onclick="closeAddDressModal()" class="btn-ghost">取消</button>
-                <button onclick="saveDress()" class="btn-primary">保存到衣柜</button>
-            </div>
+        <div class="btn-row">
+            <button class="btn-cancel" onclick="closeAddDress()">取消</button>
+            <button class="btn-confirm" onclick="saveDress()">保存到衣柜</button>
         </div>
     </div>
 
-    <div id="add-photo-modal" class="modal">
-        <div class="modal-overlay" onclick="closeAddPhotoModal()"></div>
-        <div class="modal-panel">
-            <h3 class="modal-title title-font">📷 上传穿搭照片</h3>
+    <!-- 添加照片抽屉 -->
+    <div class="modal-mask" id="photo-mask" onclick="closeAddPhoto()"></div>
+    <div class="drawer" id="photo-drawer">
+        <div class="drawer-title">📷 上传穿搭照片</div>
 
-            <div class="field">
-                <label>照片（可一次多选）</label>
-                <div id="photo-preview-wrap" class="hidden" style="margin-bottom:12px;">
-                    <div id="photo-preview-list" class="preview-list"></div>
+        <div class="form-group">
+            <label class="form-label">照片</label>
+            <div class="upload-area" id="photo-upload" onclick="document.getElementById('photo-file').click()">
+                <div id="photo-upload-placeholder">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">点击上传穿搭照片<br><small>支持相册多选 / 拍照</small></div>
                 </div>
-                <div class="upload-grid">
-                    <div class="upload-option" onclick="document.getElementById('photo-album').click()">
-                        <div class="upload-icon">🖼️</div>
-                        <div class="upload-label">从相册多选</div>
-                    </div>
-                    <div class="upload-option" onclick="document.getElementById('photo-capture').click()">
-                        <div class="upload-icon">📷</div>
-                        <div class="upload-label">拍照上传</div>
-                    </div>
-                </div>
-                <input type="file" id="photo-album" accept="image/*" multiple class="hidden" onchange="pickPhotos(event)">
-                <input type="file" id="photo-capture" accept="image/*" capture="environment" class="hidden" onchange="pickPhotos(event)">
+                <img id="photo-preview" class="upload-preview hidden" alt="预览">
             </div>
+            <input type="file" id="photo-file" accept="image/*" multiple capture="environment" class="hidden" onchange="handlePhotoImage(event)">
+        </div>
 
-            <div class="field">
-                <label>照片分类</label>
-                <select id="photo-category" class="input">
-                    <option value="茶会">🍵 茶会</option>
-                    <option value="约会">💕 约会</option>
-                    <option value="日常">🌸 日常</option>
-                    <option value="漫展">🎭 漫展</option>
-                    <option value="拍照">📸 拍照写真</option>
-                    <option value="逛街">🛍️ 逛街出游</option>
-                    <option value="其他">🌙 其他</option>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">拍摄日期</label>
+                <input type="date" id="photo-date" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label">分类</label>
+                <select id="photo-category" class="form-select">
+                    <option value="日常">日常</option>
+                    <option value="茶会">茶会</option>
+                    <option value="约会">约会</option>
+                    <option value="漫展">漫展</option>
+                    <option value="写真">写真</option>
+                    <option value="出游">出游</option>
+                    <option value="其他">其他</option>
                 </select>
             </div>
+        </div>
 
-            <div class="field">
-                <label>穿搭场景</label>
-                <input type="text" id="photo-scene" placeholder="例如：春日茶会、迪士尼游玩..." class="input">
-            </div>
+        <div class="form-group">
+            <label class="form-label">穿搭场景描述</label>
+            <input type="text" id="photo-scene" class="form-input" placeholder="例如：春日茶会、迪士尼游玩...">
+        </div>
 
-            <div class="field">
-                <label>穿的裙子</label>
-                <select id="photo-dress" class="input">
-                    <option value="">选择裙子（可选）</option>
-                </select>
-            </div>
+        <div class="form-group">
+            <label class="form-label">穿着的裙子</label>
+            <select id="photo-dress" class="form-select">
+                <option value="">选择裙子（可选）</option>
+            </select>
+        </div>
 
-            <div class="field">
-                <label>心情记录</label>
-                <textarea id="photo-mood" rows="2" placeholder="今天的穿搭心得..." class="input"></textarea>
-            </div>
+        <div class="form-group">
+            <label class="form-label">心情记录</label>
+            <textarea id="photo-mood" class="form-textarea" placeholder="今天的穿搭心得..."></textarea>
+        </div>
 
-            <div class="modal-foot">
-                <button onclick="closeAddPhotoModal()" class="btn-ghost">取消</button>
-                <button onclick="savePhotos()" class="btn-primary">保存照片</button>
-            </div>
+        <div class="btn-row">
+            <button class="btn-cancel" onclick="closeAddPhoto()">取消</button>
+            <button class="btn-confirm" onclick="savePhoto()">保存照片</button>
         </div>
     </div>
 
-    <div id="detail-modal" class="modal">
-        <div class="modal-overlay" onclick="closeDetail()"></div>
-        <div class="modal-panel" style="padding:0; overflow:hidden;">
-            <div id="detail-content"></div>
+    <!-- AI设置抽屉 -->
+    <div class="modal-mask" id="ai-setting-mask" onclick="closeAISettings()"></div>
+    <div class="drawer" id="ai-setting-drawer">
+        <div class="drawer-title">⚙️ AI 模型设置</div>
+
+        <div class="form-group">
+            <label class="form-label">AI 服务商</label>
+            <select id="ai-provider" class="form-select" onchange="onProviderChange()">
+                <option value="local">💡 本地规则引擎（免费、离线）</option>
+                <option value="doubao">🎀 字节跳动 豆包 (Doubao)</option>
+                <option value="qwen">💫 阿里 通义千问 (Qwen)</option>
+                <option value="glm">🔮 智谱 AI (GLM)</option>
+                <option value="custom">🔧 自定义 OpenAI 兼容接口</option>
+            </select>
+        </div>
+
+        <div id="api-config-area" class="hidden">
+            <div class="form-group">
+                <label class="form-label">API Key</label>
+                <input type="password" id="ai-api-key" class="form-input" placeholder="请输入你的 API Key">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">模型名称</label>
+                <input type="text" id="ai-model" class="form-input" placeholder="例如：doubao-1.5-pro">
+            </div>
+
+            <div class="form-group" id="custom-base-url-group" style="display:none;">
+                <label class="form-label">接口地址 (Base URL)</label>
+                <input type="text" id="ai-base-url" class="form-input" placeholder="https://api.example.com/v1">
+            </div>
+
+            <div class="tip-text">
+                🔒 API Key 仅保存在你当前浏览器的本地存储中，不会上传到任何服务器。
+                请求将直接从你的浏览器发送到对应 AI 厂商的官方接口。
+                请妥善保管密钥，不要在公共设备上保存。
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn-cancel" onclick="clearAISettings()">清除配置</button>
+            <button class="btn-confirm" onclick="saveAISettings()">保存设置</button>
+        </div>
+    </div>
+
+    <!-- 全局搜索抽屉 -->
+    <div class="modal-mask" id="search-mask" onclick="closeSearch()"></div>
+    <div class="drawer" id="search-drawer">
+        <div class="drawer-title">🔍 全局搜索</div>
+        <div class="form-group">
+            <input type="text" id="search-input" class="form-input" placeholder="搜索裙子名称 / 商家 / 日期..." oninput="doSearch()">
+        </div>
+        <div id="search-results">
+            <div class="empty-text" style="text-align:center;">输入关键词，同时检索衣柜裙子与照片墙照片</div>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal-mask" id="detail-mask" onclick="closeDetail()"></div>
+    <div class="detail-modal" id="detail-modal">
+        <img id="detail-img" class="detail-img" alt="">
+        <div class="detail-body">
+            <div class="detail-name" id="detail-name"></div>
+            <div id="detail-tags"></div>
+            <div class="detail-meta" id="detail-meta"></div>
+            <div id="detail-acc-wrap" class="hidden">
+                <div class="detail-acc-label" id="detail-acc-label">🎀 配套小物</div>
+                <div id="detail-acc-grid" class="detail-acc-grid"></div>
+            </div>
+            <div class="detail-note" id="detail-note"></div>
+            <div class="detail-time" id="detail-time"></div>
+            <div class="btn-row">
+                <button class="btn-cancel" onclick="deleteCurrentItem()">删除</button>
+                <button class="btn-confirm" onclick="closeDetail()">关闭</button>
+            </div>
         </div>
     </div>
 
     <script>
-        const DRESS_KEY = 'lolita_dresses';
-        const PHOTO_KEY = 'lolita_photos';
+        // ========== 数据存储 ==========
+        const STORAGE_KEY = 'lolita_wardrobe_app_v1';
+        const AI_CONFIG_KEY = 'lolita_ai_config_v1';
 
-        function safeGet(key) {
-            try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
-        }
+        let data = {
+            dresses: [],
+            photos: []
+        };
 
-        let dresses = safeGet(DRESS_KEY) || [];
-        let photos = safeGet(PHOTO_KEY) || [];
-        let selectedScenes = [];
+        let aiConfig = {
+            provider: 'local',
+            apiKey: '',
+            model: '',
+            baseUrl: ''
+        };
+
         let currentImageData = '';
+        let pendingAccessories = [];
+        let accCategory = '手袖';
+        let currentPhotoData = '';
         let pendingPhotoFiles = [];
-        let activeCategory = '全部';
+        let selectedScenes = [];
+        let currentDetailIndex = -1;
+        let currentDetailType = '';
+        let currentCategory = 'all';
+        let isRequesting = false;
 
-        const CATEGORIES = ['全部', '茶会', '约会', '日常', '漫展', '拍照', '逛街', '其他'];
-
-        photos = photos.map(p => ({ category: '未分类', ...p }));
-
-        document.addEventListener('DOMContentLoaded', function() {
-            renderDresses();
-            renderCategoryBar();
-            renderPhotos();
-            updateDressSelect();
-        });
-
-        function saveData() {
-            try {
-                localStorage.setItem(DRESS_KEY, JSON.stringify(dresses));
-                localStorage.setItem(PHOTO_KEY, JSON.stringify(photos));
-            } catch (e) {
-                alert('存储空间不足啦～手机浏览器本地容量有限，建议删除一些旧照片后再试');
-            }
+        // ========== 日期工具 ==========
+        function todayKey() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
         }
 
-        function compressImage(file, maxSize = 1200, quality = 0.82) {
-            return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = (e) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        let width = img.width;
-                        let height = img.height;
-                        if (width > maxSize || height > maxSize) {
-                            const ratio = Math.min(maxSize / width, maxSize / height);
-                            width = Math.round(width * ratio);
-                            height = Math.round(height * ratio);
-                        }
-                        const canvas = document.createElement('canvas');
-                        canvas.width = width;
-                        canvas.height = height;
-                        const ctx = canvas.getContext('2d');
-                        ctx.fillStyle = '#ffffff';
-                        ctx.fillRect(0, 0, width, height);
-                        ctx.drawImage(img, 0, 0, width, height);
-                        try { resolve(canvas.toDataURL('image/jpeg', quality)); }
-                        catch (err) { resolve(e.target.result); }
-                    };
-                    img.onerror = () => resolve(e.target.result);
-                    img.src = e.target.result;
-                };
-                reader.readAsDataURL(file);
+        function photoDateKey(p) {
+            if (p.date) return p.date;
+            if (!p.time) return '未知日期';
+            const m = String(p.time).match(/(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+            if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+            return '未知日期';
+        }
+
+        // 加载数据
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) data = JSON.parse(saved);
+
+                const savedAI = localStorage.getItem(AI_CONFIG_KEY);
+                if (savedAI) aiConfig = JSON.parse(savedAI);
+            } catch(e) {}
+
+            // 兼容旧版单张小物字段，迁移为多图列表
+            (data.dresses || []).forEach(d => {
+                if (!Array.isArray(d.accessories)) {
+                    d.accessories = d.accessoryImage
+                        ? [{ category: '小物', image: d.accessoryImage }]
+                        : [];
+                }
             });
         }
 
-        function switchTab(tabName) {
-            document.querySelectorAll('main section').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            document.getElementById(tabName + '-tab').classList.remove('hidden');
-            document.querySelector('[data-tab="' + tabName + '"]').classList.add('active');
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch(e) {
+                alert('存储空间不足，请删除一些旧照片～');
+            }
         }
 
+        function saveAIConfig() {
+            localStorage.setItem(AI_CONFIG_KEY, JSON.stringify(aiConfig));
+            updateAIStatusText();
+        }
+
+        // ========== 标签切换 ==========
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+            document.getElementById(`page-${tab}`).classList.add('active');
+        }
+
+        // ========== 衣柜功能 ==========
         function renderDresses() {
             const grid = document.getElementById('dress-grid');
             const empty = document.getElementById('wardrobe-empty');
 
-            if (dresses.length === 0) {
+            if (data.dresses.length === 0) {
                 grid.innerHTML = '';
                 empty.classList.remove('hidden');
                 return;
             }
 
             empty.classList.add('hidden');
-            grid.innerHTML = dresses.map((dress, index) => `
-                <div class="dress-card" onclick="showDressDetail(${index})">
-                    <div class="dress-thumb">
-                        ${dress.image ? `<img src="${dress.image}" alt="${escapeHtml(dress.name)}">` :
-                          `<div class="placeholder">👗</div>`}
-                    </div>
-                    <div class="dress-body">
-                        <h4 class="dress-name">${escapeHtml(dress.name || '未命名')}</h4>
-                        <div class="dress-tags">
-                            <span class="tag">${escapeHtml(dress.style || '未分类')}</span>
-                            <span class="tag">${escapeHtml(dress.color || '')}</span>
-                        </div>
+            grid.innerHTML = data.dresses.map((dress, i) => `
+                <div class="dress-card" onclick="showDressDetail(${i})">
+                    ${dress.image
+                        ? `<img src="${dress.image}" class="dress-img" alt="${dress.name}">`
+                        : `<div class="dress-img" style="display:flex;align-items:center;justify-content:center;font-size:40px;">👗</div>`
+                    }
+                    <div class="dress-info">
+                        <div class="dress-name">${dress.name || '未命名'}</div>
+                        ${dress.price ? `<div class="dress-price">¥ ${dress.price}</div>` : ''}
+                        <span class="tag">${dress.style}</span>
+                        <span class="tag">${dress.color}</span>
+                        ${dress.merchant ? `<span class="tag">${dress.merchant}</span>` : ''}
                     </div>
                 </div>
             `).join('');
         }
 
-        function openAddDressModal() {
-            document.getElementById('add-dress-modal').classList.add('open');
-            document.body.style.overflow = 'hidden';
+        function openAddDress() {
             resetDressForm();
+            document.getElementById('dress-mask').classList.add('show');
+            document.getElementById('dress-drawer').classList.add('show');
         }
 
-        function closeAddDressModal() {
-            document.getElementById('add-dress-modal').classList.remove('open');
-            document.body.style.overflow = '';
+        function closeAddDress() {
+            document.getElementById('dress-mask').classList.remove('show');
+            document.getElementById('dress-drawer').classList.remove('show');
         }
 
         function resetDressForm() {
             document.getElementById('dress-name').value = '';
+            document.getElementById('dress-size').value = '';
+            document.getElementById('dress-price').value = '';
+            document.getElementById('dress-merchant').value = '';
             document.getElementById('dress-style').value = '甜系';
             document.getElementById('dress-color').value = '粉色';
             document.getElementById('dress-note').value = '';
-            document.getElementById('image-preview').classList.add('hidden');
+            document.getElementById('dress-preview').classList.add('hidden');
+            document.getElementById('dress-upload-placeholder').classList.remove('hidden');
+            document.getElementById('dress-upload').classList.remove('has-image');
+            document.getElementById('acc-custom-category').value = '';
             currentImageData = '';
+            pendingAccessories = [];
+            accCategory = '手袖';
             selectedScenes = [];
-            document.querySelectorAll('.scene-tag').forEach(tag => {
-                tag.style.background = '';
-                tag.style.color = '';
+            document.querySelectorAll('#scene-tags .scene-tag').forEach(el => el.classList.remove('selected'));
+            document.querySelectorAll('#acc-category-tags .scene-tag').forEach(el => {
+                el.classList.toggle('acc-chip-active', el.dataset.acc === '手袖');
+            });
+            renderAccessoryList();
+        }
+
+        function pickAccCategory(el) {
+            accCategory = el.dataset.acc;
+            document.getElementById('acc-custom-category').value = '';
+            document.querySelectorAll('#acc-category-tags .scene-tag').forEach(t => t.classList.remove('acc-chip-active'));
+            el.classList.add('acc-chip-active');
+        }
+
+        function onAccCustomInput() {
+            const custom = document.getElementById('acc-custom-category').value.trim();
+            if (custom) {
+                accCategory = custom;
+                document.querySelectorAll('#acc-category-tags .scene-tag').forEach(t => t.classList.remove('acc-chip-active'));
+            }
+        }
+
+        function renderAccessoryList() {
+            const list = document.getElementById('accessory-list');
+            if (!pendingAccessories.length) {
+                list.innerHTML = '';
+                return;
+            }
+            list.innerHTML = pendingAccessories.map((a, i) => `
+                <div class="acc-item">
+                    <div class="acc-thumb"><img src="${a.image}" alt="小物"></div>
+                    <div class="acc-item-info"><div class="acc-cat">${a.category || '其他'}</div></div>
+                    <button class="acc-del" onclick="removeAccessory(${i})" title="删除">✕</button>
+                </div>
+            `).join('');
+        }
+
+        function removeAccessory(index) {
+            pendingAccessories.splice(index, 1);
+            renderAccessoryList();
+        }
+
+        // 图片压缩处理
+        function compressImage(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let w = img.width, h = img.height;
+                        if (w > maxWidth) {
+                            h = h * (maxWidth / w);
+                            w = maxWidth;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
             });
         }
 
-        async function pickDressImage(event) {
+        async function handleDressImage(event) {
             const file = event.target.files[0];
             if (!file) return;
-            currentImageData = await compressImage(file);
-            document.getElementById('preview-img').src = currentImageData;
-            document.getElementById('image-preview').classList.remove('hidden');
-            event.target.value = '';
+
+            try {
+                currentImageData = await compressImage(file);
+                const preview = document.getElementById('dress-preview');
+                preview.src = currentImageData;
+                preview.classList.remove('hidden');
+                document.getElementById('dress-upload-placeholder').classList.add('hidden');
+                document.getElementById('dress-upload').classList.add('has-image');
+            } catch(e) {
+                alert('图片读取失败，请重试');
+            }
         }
 
-        function toggleSceneTag(el) {
+        async function handleAccessoryImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const image = await compressImage(file, 600, 0.75);
+                pendingAccessories.push({
+                    category: accCategory || '其他',
+                    image
+                });
+                renderAccessoryList();
+                event.target.value = '';
+            } catch(e) {
+                alert('图片读取失败，请重试');
+            }
+        }
+
+        function toggleScene(el) {
             const scene = el.dataset.scene;
-            const index = selectedScenes.indexOf(scene);
-            if (index > -1) {
-                selectedScenes.splice(index, 1);
-                el.style.background = '';
-                el.style.color = '';
+            const idx = selectedScenes.indexOf(scene);
+            if (idx > -1) {
+                selectedScenes.splice(idx, 1);
+                el.classList.remove('selected');
             } else {
                 selectedScenes.push(scene);
-                el.style.background = 'linear-gradient(135deg, #ff69b4, #ff1493)';
-                el.style.color = 'white';
+                el.classList.add('selected');
             }
         }
 
         function saveDress() {
             const name = document.getElementById('dress-name').value.trim();
-            if (!name) { alert('请输入裙子名称～'); return; }
+            if (!name) {
+                alert('请输入裙子名称～');
+                return;
+            }
 
             const dress = {
                 id: Date.now(),
-                name: name,
+                name,
+                size: document.getElementById('dress-size').value.trim(),
+                price: document.getElementById('dress-price').value.trim(),
+                merchant: document.getElementById('dress-merchant').value.trim(),
                 style: document.getElementById('dress-style').value,
                 color: document.getElementById('dress-color').value,
                 scenes: [...selectedScenes],
                 note: document.getElementById('dress-note').value.trim(),
                 image: currentImageData,
-                createTime: new Date().toLocaleString()
+                accessories: pendingAccessories.map(a => ({ category: a.category, image: a.image })),
+                time: new Date().toLocaleString()
             };
 
-            dresses.unshift(dress);
+            data.dresses.unshift(dress);
             saveData();
             renderDresses();
             updateDressSelect();
-            closeAddDressModal();
+            closeAddDress();
         }
 
         function showDressDetail(index) {
-            const dress = dresses[index];
-            const content = document.getElementById('detail-content');
+            const dress = data.dresses[index];
+            currentDetailIndex = index;
+            currentDetailType = 'dress';
 
-            content.innerHTML = `
-                <div class="detail-media">
-                    ${dress.image ? `<img src="${dress.image}" alt="${escapeHtml(dress.name)}">` :
-                      `<div class="placeholder" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;">👗</div>`}
-                </div>
-                <div class="detail-body">
-                    <h3 class="detail-title title-font">${escapeHtml(dress.name)}</h3>
-                    <div class="detail-tags">
-                        <span class="tag">${escapeHtml(dress.style)}</span>
-                        <span class="tag">${escapeHtml(dress.color)}</span>
-                        ${(dress.scenes || []).map(s => `<span class="tag">${escapeHtml(s)}</span>`).join('')}
-                    </div>
-                    ${dress.note ? `<p class="detail-note">📝 ${escapeHtml(dress.note)}</p>` : ''}
-                    <p class="detail-time">添加于 ${dress.createTime}</p>
-                    <div class="modal-foot">
-                        <button onclick="deleteDress(${index})" class="btn-ghost">删除</button>
-                        <button onclick="closeDetail()" class="btn-primary">关闭</button>
-                    </div>
-                </div>
-            `;
-            document.getElementById('detail-modal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
+            document.getElementById('detail-img').src = dress.image || '';
+            document.getElementById('detail-img').style.display = dress.image ? 'block' : 'none';
+            document.getElementById('detail-name').textContent = dress.name;
+            document.getElementById('detail-tags').innerHTML =
+                `<span class="tag">${dress.style}</span><span class="tag">${dress.color}</span>` +
+                dress.scenes.map(s => `<span class="tag">${s}</span>`).join('');
 
-        function closeDetail() {
-            document.getElementById('detail-modal').classList.remove('open');
-            document.body.style.overflow = '';
-        }
+            let meta = '';
+            if (dress.size) meta += metaRow('尺码', dress.size);
+            if (dress.price) meta += metaRow('价格', '¥ ' + dress.price);
+            if (dress.merchant) meta += metaRow('商家', dress.merchant);
+            document.getElementById('detail-meta').innerHTML = meta;
 
-        function deleteDress(index) {
-            if (confirm('确定要删除这条裙子吗？')) {
-                dresses.splice(index, 1);
-                saveData();
-                renderDresses();
-                updateDressSelect();
-                closeDetail();
+            const accWrap = document.getElementById('detail-acc-wrap');
+            const accs = Array.isArray(dress.accessories) ? dress.accessories : [];
+            if (accs.length) {
+                document.getElementById('detail-acc-label').textContent = `🎀 配套小物（${accs.length}）`;
+                document.getElementById('detail-acc-grid').innerHTML = accs.map(a => `
+                    <figure>
+                        <img src="${a.image}" alt="${a.category || '小物'}">
+                        <figcaption>${a.category || '其他'}</figcaption>
+                    </figure>
+                `).join('');
+                accWrap.classList.remove('hidden');
+            } else {
+                accWrap.classList.add('hidden');
             }
+
+            document.getElementById('detail-note').textContent = dress.note || '';
+            document.getElementById('detail-time').textContent = '添加于 ' + dress.time;
+
+            document.getElementById('detail-mask').classList.add('show');
+            document.getElementById('detail-modal').classList.add('show');
+        }
+
+        function metaRow(label, value) {
+            return `<div class="detail-meta-row"><span class="detail-meta-label">${label}</span><span class="detail-meta-value">${value}</span></div>`;
+        }
+
+        // ========== AI穿搭顾问 ==========
+        function updateAIStatusText() {
+            const el = document.getElementById('ai-status-text');
+            const map = {
+                local: '本地规则引擎',
+                doubao: '豆包大模型',
+                qwen: '通义千问大模型',
+                glm: '智谱GLM大模型',
+                custom: '自定义大模型'
+            };
+            el.textContent = map[aiConfig.provider] || '本地规则引擎';
+        }
+
+        function openAISettings() {
+            document.getElementById('ai-provider').value = aiConfig.provider;
+            document.getElementById('ai-api-key').value = aiConfig.apiKey;
+            document.getElementById('ai-model').value = aiConfig.model;
+            document.getElementById('ai-base-url').value = aiConfig.baseUrl;
+            onProviderChange();
+
+            document.getElementById('ai-setting-mask').classList.add('show');
+            document.getElementById('ai-setting-drawer').classList.add('show');
+        }
+
+        function closeAISettings() {
+            document.getElementById('ai-setting-mask').classList.remove('show');
+            document.getElementById('ai-setting-drawer').classList.remove('show');
+        }
+
+        function onProviderChange() {
+            const provider = document.getElementById('ai-provider').value;
+            const configArea = document.getElementById('api-config-area');
+            const customGroup = document.getElementById('custom-base-url-group');
+            const modelInput = document.getElementById('ai-model');
+
+            if (provider === 'local') {
+                configArea.classList.add('hidden');
+                return;
+            }
+
+            configArea.classList.remove('hidden');
+            customGroup.style.display = provider === 'custom' ? 'block' : 'none';
+
+            const defaults = {
+                doubao: 'doubao-1.5-pro-250615',
+                qwen: 'qwen-plus',
+                glm: 'glm-4-flash'
+            };
+
+            if (defaults[provider] && !modelInput.value) {
+                modelInput.value = defaults[provider];
+            }
+        }
+
+        function saveAISettings() {
+            const provider = document.getElementById('ai-provider').value;
+            aiConfig.provider = provider;
+
+            if (provider !== 'local') {
+                aiConfig.apiKey = document.getElementById('ai-api-key').value.trim();
+                aiConfig.model = document.getElementById('ai-model').value.trim();
+                aiConfig.baseUrl = document.getElementById('ai-base-url').value.trim();
+
+                if (!aiConfig.apiKey) {
+                    alert('请输入 API Key');
+                    return;
+                }
+                if (!aiConfig.model) {
+                    alert('请输入模型名称');
+                    return;
+                }
+            }
+
+            saveAIConfig();
+            closeAISettings();
+            alert('AI 设置已保存');
+        }
+
+        function clearAISettings() {
+            if (!confirm('确定要清除 AI 配置吗？将切换回本地规则引擎。')) return;
+            aiConfig = { provider: 'local', apiKey: '', model: '', baseUrl: '' };
+            saveAIConfig();
+            closeAISettings();
+        }
+
+        function getBaseUrl(provider) {
+            const map = {
+                doubao: 'https://ark.cn-beijing.volces.com/api/v3',
+                qwen: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+                glm: 'https://open.bigmodel.cn/api/paas/v4'
+            };
+            if (provider === 'custom') return aiConfig.baseUrl.replace(/\/$/, '');
+            return map[provider] || '';
+        }
+
+        // 构建系统提示词 + 衣柜上下文
+        function buildSystemPrompt() {
+            let dressInfo = '';
+            if (data.dresses.length === 0) {
+                dressInfo = '用户的衣柜目前是空的，还没有添加任何裙子。';
+            } else {
+                dressInfo = '用户衣柜里现有裙子列表：\n';
+                data.dresses.forEach((d, i) => {
+                    dressInfo += `${i+1}. 《${d.name}》\n`;
+                    dressInfo += `   风格：${d.style}，颜色：${d.color}`;
+                    if (d.size) dressInfo += `，尺码：${d.size}`;
+                    if (d.price) dressInfo += `，价格：${d.price}`;
+                    if (d.merchant) dressInfo += `，商家：${d.merchant}`;
+                    dressInfo += `\n`;
+                    if (d.scenes && d.scenes.length) {
+                        dressInfo += `   适合场景：${d.scenes.join('、')}\n`;
+                    }
+                    if (d.note) dressInfo += `   备注：${d.note}\n`;
+                });
+            }
+
+            return `你是一位专业又温柔的Lolita穿搭顾问小洛，擅长根据用户的场景、心情和偏好，从用户的衣柜里挑选最合适的洛丽塔裙子。
+
+${dressInfo}
+
+回复要求：
+1. 语气甜美亲切，多用可爱的表情符号，符合Lolita文化氛围
+2. 必须基于用户衣柜里已有的裙子进行推荐，不要虚构不存在的裙子
+3. 给出明确的裙子名称推荐，说明推荐理由
+4. 针对对应场景给出穿搭小贴士，比如搭配什么小物、鞋子、发型等
+5. 如果衣柜为空，先友好地提示用户先去添加裙子
+6. 回复长度适中，排版清晰，易于阅读`;
+        }
+
+        async function callLLM(userMessage) {
+            const baseUrl = getBaseUrl(aiConfig.provider);
+            if (!baseUrl) throw new Error('未配置接口地址');
+
+            const response = await fetch(`${baseUrl}/chat/completions`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${aiConfig.apiKey}`
+                },
+                body: JSON.stringify({
+                    model: aiConfig.model,
+                    messages: [
+                        { role: 'system', content: buildSystemPrompt() },
+                        { role: 'user', content: userMessage }
+                    ],
+                    temperature: 0.7,
+                    stream: false
+                })
+            });
+
+            if (!response.ok) {
+                const errText = await response.text();
+                throw new Error(`请求失败 (${response.status}): ${errText}`);
+            }
+
+            const result = await response.json();
+            return result.choices[0].message.content;
         }
 
         function sendMessage() {
             const input = document.getElementById('chat-input');
-            const message = input.value.trim();
-            if (!message) return;
+            const msg = input.value.trim();
+            if (!msg || isRequesting) return;
 
-            addChatMessage(message, 'user');
+            addChatMsg(msg, 'user');
             input.value = '';
 
-            setTimeout(() => {
-                const response = generateAIResponse(message);
-                addChatMessage(response, 'ai');
-            }, 800);
+            const loadingId = addLoadingBubble();
+            isRequesting = true;
+
+            if (aiConfig.provider === 'local' || !aiConfig.apiKey) {
+                setTimeout(() => {
+                    removeLoadingBubble(loadingId);
+                    addChatMsg(generateLocalReply(msg), 'ai');
+                    isRequesting = false;
+                }, 800);
+            } else {
+                callLLM(msg).then(reply => {
+                    removeLoadingBubble(loadingId);
+                    addChatMsg(reply, 'ai');
+                }).catch(err => {
+                    removeLoadingBubble(loadingId);
+                    addChatMsg(`😢 调用 AI 失败：${err.message}\n已自动切换到本地推荐引擎。`, 'ai');
+                    setTimeout(() => addChatMsg(generateLocalReply(msg), 'ai'), 300);
+                }).finally(() => {
+                    isRequesting = false;
+                });
+            }
         }
 
-        function quickAsk(question) {
-            document.getElementById('chat-input').value = question;
+        function quickAsk(q) {
+            document.getElementById('chat-input').value = q;
             sendMessage();
         }
 
-        function addChatMessage(text, type) {
+        function addChatMsg(text, type) {
             const container = document.getElementById('chat-messages');
-            const isUser = type === 'user';
+            const isAi = type === 'ai';
 
-            const messageHtml = `
-                <div class="chat-row ${isUser ? 'reverse' : ''} fade-in">
-                    <div class="avatar ${isUser ? 'user' : ''}">${isUser ? '👤' : '🎀'}</div>
-                    <div class="bubble ${isUser ? 'user' : 'ai'}">
-                        <p>${escapeHtml(text)}</p>
-                    </div>
-                </div>
+            const div = document.createElement('div');
+            div.className = `chat-message ${type}`;
+            div.innerHTML = `
+                <div class="chat-avatar">${isAi ? '🎀' : '👤'}</div>
+                <div class="chat-bubble"></div>
             `;
+            div.querySelector('.chat-bubble').textContent = text;
+            container.appendChild(div);
 
-            container.insertAdjacentHTML('beforeend', messageHtml);
-            const chatContainer = document.getElementById('chat-container');
-            chatContainer.scrollTop = chatContainer.scrollHeight;
+            scrollChatToBottom();
         }
 
-        function generateAIResponse(userMessage) {
-            const msg = userMessage.toLowerCase();
+        function addLoadingBubble() {
+            const container = document.getElementById('chat-messages');
+            const id = 'loading-' + Date.now();
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = 'chat-message ai';
+            div.innerHTML = `
+                <div class="chat-avatar">🎀</div>
+                <div class="chat-bubble">
+                    <div class="typing-dots"><span></span><span></span><span></span></div>
+                </div>
+            `;
+            container.appendChild(div);
+            scrollChatToBottom();
+            return id;
+        }
 
-            if (dresses.length === 0) {
+        function removeLoadingBubble(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function scrollChatToBottom() {
+            const box = document.getElementById('chat-box');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        // 本地规则引擎（降级方案）
+        function generateLocalReply(userMsg) {
+            const msg = userMsg.toLowerCase();
+
+            if (data.dresses.length === 0) {
                 return '哎呀～你的衣柜还是空的呢！先去「我的衣柜」添加几条小裙子，我就能帮你搭配啦～💕';
             }
 
@@ -778,8 +1562,8 @@
             if (msg.includes('约会')) targetScenes.push('约会');
             if (msg.includes('日常') || msg.includes('上学') || msg.includes('上班')) targetScenes.push('日常');
             if (msg.includes('漫展') || msg.includes('漫')) targetScenes.push('漫展');
-            if (msg.includes('拍照') || msg.includes('写真') || msg.includes('摄影')) targetScenes.push('拍照');
-            if (msg.includes('逛街') || msg.includes('出门') || msg.includes('玩')) targetScenes.push('逛街');
+            if (msg.includes('拍照') || msg.includes('写真') || msg.includes('摄影')) targetScenes.push('写真');
+            if (msg.includes('逛街') || msg.includes('出门') || msg.includes('玩') || msg.includes('出游')) targetScenes.push('出游');
 
             if (msg.includes('甜') || msg.includes('可爱')) targetStyle = '甜系';
             if (msg.includes('哥特') || msg.includes('暗黑') || msg.includes('酷')) targetStyle = '哥特';
@@ -794,228 +1578,315 @@
             if (msg.includes('紫色')) targetColor = '紫色';
             if (msg.includes('红色')) targetColor = '红色';
 
-            const scoredDresses = dresses.map((dress) => {
+            const scored = data.dresses.map((d, i) => {
                 let score = 0;
-                if (targetScenes.length > 0) {
-                    const matchCount = targetScenes.filter(s => (dress.scenes || []).includes(s)).length;
-                    score += matchCount * 30;
+                if (targetScenes.length) {
+                    score += targetScenes.filter(s => d.scenes.includes(s)).length * 30;
                 }
-                if (targetStyle && dress.style === targetStyle) score += 40;
-                if (targetColor && dress.color === targetColor) score += 20;
-                return { dress, score };
-            });
+                if (targetStyle && d.style === targetStyle) score += 40;
+                if (targetColor && d.color === targetColor) score += 20;
+                return { d, i, score };
+            }).sort((a, b) => b.score - a.score);
 
-            scoredDresses.sort((a, b) => b.score - a.score);
-            const topMatch = scoredDresses[0];
-            let response = '';
+            const top = scored[0];
 
-            if (topMatch.score > 0) {
-                response = `根据你的需求，我为你推荐——\n\n🎀 《${topMatch.dress.name}》\n\n`;
-                response += `风格：${topMatch.dress.style}｜色系：${topMatch.dress.color}\n`;
-                if ((topMatch.dress.scenes || []).length > 0) {
-                    response += `适合场景：${topMatch.dress.scenes.join('、')}\n`;
-                }
+            if (top.score > 0) {
+                let reply = `根据你的需求，我为你推荐——\n\n🎀 《${top.d.name}》\n\n风格：${top.d.style}｜色系：${top.d.color}\n`;
+                if (top.d.scenes.length) reply += `适合场景：${top.d.scenes.join('、')}\n`;
 
                 if (targetScenes.includes('茶会')) {
-                    response += '\n💡 穿搭小贴士：茶会场合建议搭配蕾丝手作帽、优雅的中跟鞋，再配上一双蕾丝手套，整体造型更加精致得体哦～';
+                    reply += '\n💡 小贴士：茶会建议搭配蕾丝手作帽、中跟鞋和蕾丝手套，整体更精致哦～';
                 } else if (targetScenes.includes('约会')) {
-                    response += '\n💡 穿搭小贴士：约会可以选择浅色系，搭配可爱的蝴蝶结发饰和小皮鞋，温柔又甜美，一定会留下好印象～';
+                    reply += '\n💡 小贴士：约会选浅色系，配蝴蝶结发饰和小皮鞋，温柔又甜美～';
                 } else if (targetScenes.includes('漫展')) {
-                    response += '\n💡 穿搭小贴士：漫展人多，建议选择行动方便的款式，搭配舒适的鞋子，可以多带些小物配饰丰富造型！';
-                } else if (targetScenes.includes('日常')) {
-                    response += '\n💡 穿搭小贴士：日常穿搭建议简约为主，可以搭配外套增加实用性，舒适自在最重要～';
+                    reply += '\n💡 小贴士：漫展人多，选行动方便的款式，舒适鞋子最重要！';
                 } else {
-                    response += '\n💡 穿搭小贴士：记得搭配同风格的小物和鞋子，整体造型会更加协调完整哦～';
+                    reply += '\n💡 小贴士：记得搭配同风格小物，整体造型会更协调～';
                 }
 
-                if (scoredDresses.length > 1 && scoredDresses[1].score > 0) {
-                    response += `\n\n备选方案：${scoredDresses[1].dress.name} 也很合适呢～`;
+                if (scored.length > 1 && scored[1].score > 0) {
+                    reply += `\n\n备选：${scored[1].d.name} 也很合适呢～`;
                 }
+                return reply;
             } else {
-                const randomDress = dresses[Math.floor(Math.random() * dresses.length)];
-                response = `让我看看你的衣柜～今天推荐你穿\n\n🎀 《${randomDress.name}》\n\n`;
-                response += `${randomDress.style}风格的${randomDress.color}小裙子，心情都会变好呢～\n\n`;
-                response += '你可以告诉我具体的场合和偏好，我来帮你精准搭配哦～💕';
+                const random = data.dresses[Math.floor(Math.random() * data.dresses.length)];
+                return `让我翻翻你的衣柜～今天推荐穿\n\n🎀 《${random.name}》\n\n${random.style}风格的${random.color}小裙子，心情都会变好呢～\n\n告诉我具体场合和偏好，我帮你精准搭配哦～💕`;
             }
-
-            return response;
         }
 
-        function renderCategoryBar() {
-            const bar = document.getElementById('category-bar');
-            bar.innerHTML = CATEGORIES.map(cat => {
-                const count = cat === '全部' ? photos.length : photos.filter(p => p.category === cat).length;
-                return `<button class="chip ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat} ${count}</button>`;
-            }).join('');
-        }
-
-        function setCategory(cat) {
-            activeCategory = cat;
-            renderCategoryBar();
-            renderPhotos();
-        }
-
+        // ========== 照片墙功能 ==========
         function renderPhotos() {
             const wall = document.getElementById('photo-wall');
             const empty = document.getElementById('gallery-empty');
 
-            const filtered = activeCategory === '全部'
-                ? photos
-                : photos.filter(p => p.category === activeCategory);
+            let list = currentCategory === 'all'
+                ? data.photos
+                : data.photos.filter(p => p.category === currentCategory);
 
-            if (photos.length === 0) {
+            if (list.length === 0) {
                 wall.innerHTML = '';
                 empty.classList.remove('hidden');
-                empty.querySelector('h3').textContent = '还没有照片';
-                empty.querySelector('p').textContent = '记录每一次美美的穿搭瞬间吧～';
-                return;
-            }
-
-            if (filtered.length === 0) {
-                wall.innerHTML = '';
-                empty.classList.remove('hidden');
-                empty.querySelector('h3').textContent = '该分类下还没有照片';
-                empty.querySelector('p').textContent = '切换其他分类看看，或上传新照片～';
                 return;
             }
 
             empty.classList.add('hidden');
-            wall.innerHTML = filtered.map(photo => {
-                const index = photos.indexOf(photo);
-                return `
-                <div class="photo-item" onclick="showPhotoDetail(${index})">
-                    <img src="${photo.image}" alt="穿搭照片">
-                    <div class="photo-body">
-                        <div class="photo-head">
-                            <p class="photo-title">${escapeHtml(photo.scene || '穿搭记录')}</p>
-                            <span class="tag" style="flex-shrink:0;">${escapeHtml(photo.category || '其他')}</span>
+
+            // 按日期分组
+            const groups = {};
+            list.forEach(p => {
+                const key = photoDateKey(p);
+                if (!groups[key]) groups[key] = [];
+                groups[key].push(p);
+            });
+
+            const keys = Object.keys(groups).sort((a, b) => {
+                if (a === '未知日期') return 1;
+                if (b === '未知日期') return -1;
+                return a < b ? 1 : -1;
+            });
+
+            wall.innerHTML = keys.map(key => {
+                const items = groups[key].map(photo => {
+                    const realIndex = data.photos.indexOf(photo);
+                    return `
+                    <div class="photo-item" onclick="showPhotoDetail(${realIndex})">
+                        <img src="${photo.image}" alt="穿搭">
+                        <div class="photo-caption">
+                            <div class="photo-scene">${photo.scene || '穿搭记录'}</div>
+                            ${photo.dressName ? `<div class="photo-dress">👗 ${photo.dressName}</div>` : ''}
+                            <div class="photo-date-small">📅 ${key}</div>
                         </div>
-                        ${photo.dressName ? `<p class="photo-dress">👗 ${escapeHtml(photo.dressName)}</p>` : ''}
                     </div>
-                </div>`;
+                    `;
+                }).join('');
+
+                return `
+                <div class="date-group">
+                    <div class="date-group-header"><span>📅 ${key}</span><span class="date-count">共 ${groups[key].length} 张</span></div>
+                    <div class="photo-wall-inner">${items}</div>
+                </div>
+                `;
             }).join('');
         }
 
-        function openAddPhotoModal() {
-            document.getElementById('add-photo-modal').classList.add('open');
-            document.body.style.overflow = 'hidden';
-            resetPhotoForm();
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.category-item').forEach(el => {
+                el.classList.toggle('active', el.dataset.cat === cat);
+            });
+            renderPhotos();
         }
 
-        function closeAddPhotoModal() {
-            document.getElementById('add-photo-modal').classList.remove('open');
-            document.body.style.overflow = '';
+        function openAddPhoto() {
+            resetPhotoForm();
+            document.getElementById('photo-mask').classList.add('show');
+            document.getElementById('photo-drawer').classList.add('show');
+        }
+
+        function closeAddPhoto() {
+            document.getElementById('photo-mask').classList.remove('show');
+            document.getElementById('photo-drawer').classList.remove('show');
         }
 
         function resetPhotoForm() {
             document.getElementById('photo-scene').value = '';
             document.getElementById('photo-mood').value = '';
-            document.getElementById('photo-dress').value = '';
-            document.getElementById('photo-category').value = '茶会';
-            document.getElementById('photo-preview-wrap').classList.add('hidden');
-            document.getElementById('photo-preview-list').innerHTML = '';
+            document.getElementById('photo-category').value = '日常';
+            document.getElementById('photo-date').value = todayKey();
+            document.getElementById('photo-preview').classList.add('hidden');
+            document.getElementById('photo-upload-placeholder').classList.remove('hidden');
+            document.getElementById('photo-upload').classList.remove('has-image');
+            currentPhotoData = '';
             pendingPhotoFiles = [];
+            updateDressSelect();
         }
 
-        async function pickPhotos(event) {
+        async function handlePhotoImage(event) {
             const files = Array.from(event.target.files || []);
             if (files.length === 0) return;
 
-            for (const file of files) {
-                const compressed = await compressImage(file);
-                pendingPhotoFiles.push(compressed);
+            try {
+                pendingPhotoFiles = await Promise.all(files.map(f => compressImage(f, 1000, 0.75)));
+                currentPhotoData = pendingPhotoFiles[0];
+                const preview = document.getElementById('photo-preview');
+                preview.src = currentPhotoData;
+                preview.classList.remove('hidden');
+                document.getElementById('photo-upload-placeholder').classList.add('hidden');
+                document.getElementById('photo-upload').classList.add('has-image');
+                const placeholderText = document.querySelector('#photo-upload .upload-text');
+                if (pendingPhotoFiles.length > 1 && placeholderText) {
+                    placeholderText.innerHTML = `已选 ${pendingPhotoFiles.length} 张，将一起保存<br><small>相同日期 / 分类 / 裙子</small>`;
+                }
+            } catch(e) {
+                alert('图片读取失败，请重试');
             }
-
-            const list = document.getElementById('photo-preview-list');
-            list.innerHTML = pendingPhotoFiles.map((src, i) =>
-                `<img src="${src}" alt="预览${i + 1}">`
-            ).join('');
-            document.getElementById('photo-preview-wrap').classList.remove('hidden');
-            event.target.value = '';
         }
 
         function updateDressSelect() {
-            const select = document.getElementById('photo-dress');
-            select.innerHTML = '<option value="">选择裙子（可选）</option>' +
-                dresses.map(d => `<option value="${d.id}">${escapeHtml(d.name)}</option>`).join('');
+            const sel = document.getElementById('photo-dress');
+            sel.innerHTML = '<option value="">选择裙子（可选）</option>' +
+                data.dresses.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
         }
 
-        function savePhotos() {
-            if (pendingPhotoFiles.length === 0) {
-                alert('请先从相册选择或拍摄照片～');
+        function savePhoto() {
+            if (!pendingPhotoFiles.length) {
+                alert('请先上传照片～');
                 return;
             }
 
             const dressId = document.getElementById('photo-dress').value;
-            const dress = dresses.find(d => d.id == dressId);
-            const category = document.getElementById('photo-category').value;
-            const scene = document.getElementById('photo-scene').value.trim();
-            const mood = document.getElementById('photo-mood').value.trim();
-            const now = Date.now();
+            const dress = data.dresses.find(d => d.id == dressId);
+            const dateVal = document.getElementById('photo-date').value || todayKey();
+            const base = {
+                date: dateVal,
+                category: document.getElementById('photo-category').value,
+                scene: document.getElementById('photo-scene').value.trim(),
+                dressId,
+                dressName: dress ? dress.name : '',
+                mood: document.getElementById('photo-mood').value.trim(),
+                time: new Date().toLocaleString()
+            };
 
-            pendingPhotoFiles.forEach((image, i) => {
-                photos.unshift({
-                    id: now + i,
-                    image: image,
-                    category: category,
-                    scene: scene,
-                    dressId: dressId,
-                    dressName: dress ? dress.name : '',
-                    mood: mood,
-                    createTime: new Date().toLocaleString()
-                });
+            pendingPhotoFiles.forEach((dataURL, idx) => {
+                data.photos.unshift({ id: Date.now() + idx, image: dataURL, ...base });
             });
 
             saveData();
-            renderCategoryBar();
             renderPhotos();
-            closeAddPhotoModal();
+            closeAddPhoto();
         }
 
         function showPhotoDetail(index) {
-            const photo = photos[index];
-            const content = document.getElementById('detail-content');
+            const photo = data.photos[index];
+            currentDetailIndex = index;
+            currentDetailType = 'photo';
 
-            content.innerHTML = `
-                <div class="detail-media-photo">
-                    <img src="${photo.image}" alt="穿搭照片">
-                </div>
-                <div class="detail-body">
-                    <div class="photo-head" style="margin-bottom:8px;">
-                        <h3 class="detail-title" style="margin:0; font-size:18px;">${escapeHtml(photo.scene || '穿搭记录')}</h3>
-                        <span class="tag" style="flex-shrink:0;">${escapeHtml(photo.category || '其他')}</span>
-                    </div>
-                    ${photo.dressName ? `<p class="photo-dress" style="margin-bottom:8px;">👗 ${escapeHtml(photo.dressName)}</p>` : ''}
-                    ${photo.mood ? `<p class="detail-note">💭 ${escapeHtml(photo.mood)}</p>` : ''}
-                    <p class="detail-time">${photo.createTime}</p>
-                    <div class="modal-foot">
-                        <button onclick="deletePhoto(${index})" class="btn-ghost">删除</button>
-                        <button onclick="closeDetail()" class="btn-primary">关闭</button>
-                    </div>
-                </div>
-            `;
-            document.getElementById('detail-modal').classList.add('open');
-            document.body.style.overflow = 'hidden';
+            document.getElementById('detail-img').src = photo.image;
+            document.getElementById('detail-img').style.display = 'block';
+            document.getElementById('detail-name').textContent = photo.scene || '穿搭记录';
+            document.getElementById('detail-tags').innerHTML = `<span class="tag">${photo.category}</span>` +
+                (photo.dressName ? `<span class="tag">${photo.dressName}</span>` : '');
+
+            document.getElementById('detail-meta').innerHTML = metaRow('日期', photoDateKey(photo));
+            document.getElementById('detail-acc-wrap').classList.add('hidden');
+            document.getElementById('detail-note').textContent = photo.mood || '';
+            document.getElementById('detail-time').textContent = photo.time;
+
+            document.getElementById('detail-mask').classList.add('show');
+            document.getElementById('detail-modal').classList.add('show');
         }
 
-        function deletePhoto(index) {
-            if (confirm('确定要删除这张照片吗？')) {
-                photos.splice(index, 1);
-                saveData();
-                renderCategoryBar();
+        function closeDetail() {
+            document.getElementById('detail-mask').classList.remove('show');
+            document.getElementById('detail-modal').classList.remove('show');
+            currentDetailIndex = -1;
+        }
+
+        function deleteCurrentItem() {
+            if (!confirm('确定要删除吗？')) return;
+
+            if (currentDetailType === 'dress') {
+                data.dresses.splice(currentDetailIndex, 1);
+                renderDresses();
+                updateDressSelect();
+            } else if (currentDetailType === 'photo') {
+                data.photos.splice(currentDetailIndex, 1);
                 renderPhotos();
-                closeDetail();
             }
+
+            saveData();
+            closeDetail();
         }
 
-        function escapeHtml(str) {
-            if (str == null) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+        // ========== 全局搜索 ==========
+        function openSearch() {
+            document.getElementById('search-mask').classList.add('show');
+            document.getElementById('search-drawer').classList.add('show');
+            document.getElementById('search-input').value = '';
+            doSearch();
+            setTimeout(() => document.getElementById('search-input').focus(), 200);
         }
+
+        function closeSearch() {
+            document.getElementById('search-mask').classList.remove('show');
+            document.getElementById('search-drawer').classList.remove('show');
+        }
+
+        function doSearch() {
+            const q = document.getElementById('search-input').value.trim().toLowerCase();
+            const box = document.getElementById('search-results');
+
+            if (!q) {
+                box.innerHTML = '<div class="empty-text" style="text-align:center;">输入关键词，同时检索衣柜裙子与照片墙照片</div>';
+                return;
+            }
+
+            const dressHits = data.dresses.map((d, i) => ({ d, i })).filter(x => {
+                const accCats = (x.d.accessories || []).map(a => a.category);
+                const hay = [x.d.name, x.d.style, x.d.color, x.d.size, x.d.price, x.d.merchant, x.d.note, ...accCats]
+                    .map(v => String(v || '').toLowerCase()).join(' ');
+                return hay.includes(q);
+            });
+
+            const photoHits = data.photos.map((p, i) => ({ p, i })).filter(x => {
+                const hay = [x.p.dressName, x.p.scene, x.p.mood, x.p.category, photoDateKey(x.p), x.p.time]
+                    .map(v => String(v || '').toLowerCase()).join(' ');
+                return hay.includes(q);
+            });
+
+            let html = '';
+
+            if (dressHits.length > 0) {
+                html += `<div class="search-section-title">👗 裙子（${dressHits.length}）</div>`;
+                html += dressHits.map(({ d, i }) => `
+                    <div class="search-result-item" onclick="jumpToDress(${i})">
+                        <div class="search-thumb">${d.image ? `<img src="${d.image}" alt="">` : '👗'}</div>
+                        <div class="search-info">
+                            <div class="search-title">${d.name}</div>
+                            <div class="search-sub">${d.style} · ${d.color}${d.merchant ? ' · ' + d.merchant : ''}${d.size ? ' · ' + d.size : ''}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (photoHits.length > 0) {
+                html += `<div class="search-section-title">📸 照片（${photoHits.length}）</div>`;
+                html += photoHits.map(({ p, i }) => `
+                    <div class="search-result-item" onclick="jumpToPhoto(${i})">
+                        <div class="search-thumb"><img src="${p.image}" alt=""></div>
+                        <div class="search-info">
+                            <div class="search-title">${p.scene || '穿搭记录'}</div>
+                            <div class="search-sub">📅 ${photoDateKey(p)}${p.dressName ? ' · 👗 ' + p.dressName : ''}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            if (!dressHits.length && !photoHits.length) {
+                html = '<div class="empty-text" style="text-align:center;">没有找到匹配的裙子或照片～</div>';
+            }
+
+            box.innerHTML = html;
+        }
+
+        function jumpToDress(index) {
+            closeSearch();
+            switchTab('wardrobe');
+            showDressDetail(index);
+        }
+
+        function jumpToPhoto(index) {
+            closeSearch();
+            switchTab('gallery');
+            showPhotoDetail(index);
+        }
+
+        // ========== 初始化 ==========
+        loadData();
+        renderDresses();
+        renderPhotos();
+        updateDressSelect();
+        updateAIStatusText();
     </script>
 </body>
 </html>
